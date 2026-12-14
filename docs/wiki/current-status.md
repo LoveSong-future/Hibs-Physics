@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-14 session：前几何相位基底假设路线
+
+- 新增 `docs/wiki/theory-pregeometric-phase-substrate.md`：这是一页激进假设页，不是已证物理。
+- 读取并提取 `/Users/apple/Downloads/P=NP` 的可迁移骨架：点种子圆扩张、能量半径律、球面/超球面流、能量流→相位→极性、相位刚性、圆终对象、空间耦合。
+- 提出 PPS（Pre-Geometric Phase Substrate）假设：空间流动是前几何相位梯度 \(C=c\hat\nabla\Phi\)，维度来自可共振频率平面数，\(Q_A\) 是相位速度方差，中微子是半角锁定的焦点模。
+- 用该假设重新解释：空间为何流动、\(|C|=c\)、三维来源、中微子 \(q=0,\sigma=-1\)、隐相位相位盲、PMNS 焦点耦合基、CP 不可约 holonomy。
+- 明确边界：未证明意识能量、零点能提取、P=NP、真实中微子来源或任何数值；只给可逐项形式化与判死的路线。
+
 ## ★ 2026-12-14 session：AG-1 装置三维整机模型
 
 - 新增 `docs/wiki/design-antigravity-device-model.md` + `artifacts/antigravity_device/`：
