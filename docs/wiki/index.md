@@ -59,6 +59,7 @@
 - [theory-neutrino-bridge.md](./theory-neutrino-bridge.md) — **中微子桥接**：PMNS 作为味基/质量基重叠、质量 \(m=M0(1−μ)\)、截面矩阵元取 PMNS 模方；结构可证，数值仍输入
 - [theory-neutrino-applications-imagination.md](./theory-neutrino-applications-imagination.md) — **中微子应用分层落地图景**：把材料、能源、编程分成“已可落地 / 条件落地 / 想象层”；当前可做仿真、协议和判死实验，真实能量提取/通信/逻辑芯片必须先找到 \(\theta\to C\) 或 \(\theta\to\mu\) 换能
 - [theory-pregeometric-phase-substrate.md](./theory-pregeometric-phase-substrate.md) — **前几何相位基底**：借用 P=NP 的点种子扩张/超球面相位流/相位刚性，提出零点扩散→空间流→中微子半角隐相位的激进假设路线
+- [theory-pps-formalization.md](./theory-pps-formalization.md) — **PPS 形式化骨架**：PPSCore/PPSFlowBridge/PPSNeutrinoFocus 三个模块，把相位共振、Q_A 同步、半角焦点做成可编译接口
 - [theory-flow-gauge-dynamics.md](./theory-flow-gauge-dynamics.md) — **流动动力学与隐相位非阿贝尔规范结构**：\(Q_A\) 抹平动力学精确式、任意维隐相位纯规范联络/holonomy/plaquette；四维是 \(d=4\) 特例
 - [theory-neutral-hidden-oscillation.md](./theory-neutral-hidden-oscillation.md) — **电中性隐纤维环流**：零散度环流解释中微子电中性，流强给质量平方，环流取向给 ν/ν̄ 轻子号；弱手征仍未推出
 - [theory-neutrino-recombination.md](./theory-neutrino-recombination.md) — **中微子读出重组**：把电中性、质量、轻子号、PMNS CP、holonomy 非共轭读出打包；弱手征与三味仍未推出

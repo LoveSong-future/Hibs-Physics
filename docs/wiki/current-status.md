@@ -12,6 +12,15 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-14 session：PPS 形式化骨架
+
+- 并行新增三个 Lean 模块：
+  - `PPSCore.lean`：PPSState、相位共振、相位刚性、SeedExpansion、边界声明；
+  - `PPSFlowBridge.lean`：相位同步 ⇔ \(Q_A=0\)、归一化流 \(\|C\|=c\)、接到 `chargeSeed`；
+  - `PPSNeutrinoFocus.lean`：半角焦点、中性/费米闭包、反态质量与取向、相位盲读出。
+- 统一构建成功（6409 jobs），无 sorry/admit，IDE 诊断 0。
+- 新增 `theory-pps-formalization.md` 并补 index/log。明确边界：不证明意识能量、零点能提取、P=NP、三维必然或真实中微子来源。
+
 ## ★ 2026-12-14 session：前几何相位基底假设路线
 
 - 新增 `docs/wiki/theory-pregeometric-phase-substrate.md`：这是一页激进假设页，不是已证物理。

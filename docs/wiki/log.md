@@ -503,3 +503,7 @@
 ## [2026-12-14] 研究 | 前几何相位基底假设路线
 
 | 2026-12-14 | 研究 | **新增 `theory-pregeometric-phase-substrate.md`** | leo 要求回归源头解释“空间为什么流动、空间本质、中微子隐相位来源”，并参考 `/Users/apple/Downloads/P=NP`。提取 P=NP 可迁移骨架：点种子圆扩张、能量半径律、球面/超球面流、能量流→相位→极性、相位刚性、圆终对象、空间耦合；明确其不是物理仓库。提出 PPS 前几何相位基底：零点种子扩散→空间流 \(C=c\hat\nabla\Phi\)，维度来自稳定共振频率平面数，\(Q_A\) 是相位速度方差，中微子是半角锁定的焦点模，PMNS 是焦点耦合基与谱模基重叠，CP 是不可约扩散 holonomy。 | 只新增激进假设页并补 index/current-status/log；未改 Lean。明确未证意识能量、零点能提取、P=NP、真实中微子来源或数值。门禁后 push。 |
+
+## [2026-12-14] 形式化 | PPS 形式化骨架
+
+| 2026-12-14 | 形式化 | **新增 `PPSCore.lean`、`PPSFlowBridge.lean`、`PPSNeutrinoFocus.lean` + `theory-pps-formalization.md`** | leo：「我们可以尝试把这个形式化做一下；继续，结束后 push」。三个独立模块并行完成：① PPSCore 形式化 PPSState、相位共振、相位刚性、SeedExpansion 与边界声明；② PPSFlowBridge 证明相位同步 ⇔ \(Q_A=0\)、归一化流 \(\|C\|=c\)、与 chargeSeed 对齐；③ PPSNeutrinoFocus 半角焦点接回中微子样态，证明中性、费米闭包、反态同质量/反取向、相位盲读出。 | 统一 `lake build` 成功（6409 jobs），无 sorry/admit，IDE 诊断 0；仍未证意识能量、零点能提取、P=NP、三维必然或真实中微子来源。门禁后 push。 |
