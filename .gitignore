@@ -13,3 +13,4 @@ manifests
 ._*
 .claude/
 
+node_modules
