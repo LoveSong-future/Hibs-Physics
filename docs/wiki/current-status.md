@@ -2965,3 +2965,12 @@ leo 方向：「不是从四种力开始，而是从空间流动开始，从构�
 - **远端**：`https://github.com/logos-42/physics`，PUBLIC，描述“统一场论”，默认分支 `master`。
 - **提交**：`70a2cfd Initial clean Lean proof repository` 已推送到 `origin/master`。
 - **本地**：`~/Downloads/physics` 工作区干净，分支 `master` 跟踪 `origin/master`。
+
+## BLU v0 bench 驱动板 PCB 工程包（2026-12-14）
+
+- **新增** `docs/wiki/design-blu-v0-pcb.md` + `artifacts/blu_v0_pcb/`（`src/` 7 个脚本、`gerber/` 9 个文件、`assembly/` bom.csv/xlsx + cpl.csv、`fab_notes.md`、`3d/` sculta+glb+png+svg、`dist/blu_v0_pcb_fab.zip`）。
+- 规模：108 元件 / 285 焊盘 / 61 网络；板 120×90 mm 2 层 1.6 mm FR-4 1 oz（本模型自选）。
+- 自检：`check.py` 0 ERROR / 1 WARN；`router.py`（STEP=0.125, CLEAR=0.15）失败 0、**61/61 单连通**、走线 2092 段、过孔 204、拆线 4 次、幽灵铜审计剔除 2 段。
+- 修复：贴片阻容焊盘间距 0、D2PAK 焊盘重叠、QFP48 角距 0.141、过孔盘压异网铜、空记录覆盖 bug、幽灵铜重合段。
+- 3D：`src/model3d.py` 生成 sculta 整机 2682 零件（基板 watertight / 非流形 0 / 亏格 4）+ 核心分册 + 渲染/蓝图。
+- 未定项保持：匝数 / 电流 / 频率 / 线径 / R_coil / MPN / 真实芯片引脚（自定义占位）；无铺铜；未改 Lean。

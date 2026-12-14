@@ -88,3 +88,10 @@ session-20261214-ag1-core-iso,local,ProjectionPhysics,artifact,core_iso.png,../a
 session-20261214-ag1-core-top,local,ProjectionPhysics,artifact,core_top.png,../artifacts/antigravity_device/core_top.png,compiled,docs/wiki/design-antigravity-device-model.md,核心俯视渲染 1200px
 session-20261214-ag1-core-bp,local,ProjectionPhysics,artifact,core_blueprint.svg,../artifacts/antigravity_device/core_blueprint.svg,compiled,docs/wiki/design-antigravity-device-model.md,核心三视图工程蓝图
 session-20261214-ag1-readme,local,ProjectionPhysics,artifact,README.md,../artifacts/antigravity_device/README.md,compiled,docs/wiki/design-antigravity-device-model.md,复现命令 + 参数出处表 + 49 零件分块清单 + 诚实边界
+session-20261214-blu-pcb-gerber,local,ProjectionPhysics,artifact,gerber,artifacts/blu_v0_pcb/gerber/,compiled,docs/wiki/design-blu-v0-pcb.md,Gerber×7 + Excellon×2: F/B Cu, F/B Mask, F Paste, F Silk, Edge_Cuts, PTH/NPTH
+session-20261214-blu-pcb-assembly,local,ProjectionPhysics,artifact,assembly,artifacts/blu_v0_pcb/assembly/,compiled,docs/wiki/design-blu-v0-pcb.md,分组 BOM csv/xlsx + 贴片坐标 cpl.csv（53 行 / 91 SMD 位号）
+session-20261214-blu-pcb-fabnotes,local,ProjectionPhysics,artifact,fab_notes.md,artifacts/blu_v0_pcb/fab_notes.md,compiled,docs/wiki/design-blu-v0-pcb.md,制版说明：叠层/工艺/分区/未做项/复核结果（自动生成）
+session-20261214-blu-pcb-zip,local,ProjectionPhysics,artifact,blu_v0_pcb_fab.zip,artifacts/blu_v0_pcb/dist/blu_v0_pcb_fab.zip,compiled,docs/wiki/design-blu-v0-pcb.md,可下单压缩包（gerber+assembly+fab_notes+README）
+session-20261214-blu-pcb-3d,local,ProjectionPhysics,artifact,3d,artifacts/blu_v0_pcb/3d/,compiled,docs/wiki/design-blu-v0-pcb.md,sculta 3D 装配 2682 零件 + glb + iso/quad png + 蓝图 svg + core 分册
+session-20261214-blu-pcb-readme,local,ProjectionPhysics,artifact,README.md,artifacts/blu_v0_pcb/README.md,compiled,docs/wiki/design-blu-v0-pcb.md,复现命令 + 依据表 + 自定义引脚约定 + 未定项 + 诚实边界
+session-20261214-blu-pcb-src,local,ProjectionPhysics,artifact,src,artifacts/blu_v0_pcb/src/,compiled,docs/wiki/design-blu-v0-pcb.md,pcbspec/check/router/gerber/bom/model3d/package 生成脚本（唯一权威源）
