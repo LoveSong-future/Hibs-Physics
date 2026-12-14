@@ -12,6 +12,24 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-14 session：PPS 继承相位与 CP 曲率
+
+- 新增 `ProjectionPhysics/Explorations/PPSHolonomyCP.lean`：把 PPS 继承相位接到 plaquette CP 判据。
+- 证明：
+  \[
+  \theta_{ai}=r_a+s_i
+  \Rightarrow
+  \kappa_{abij}=0
+  \]
+  并证明更强的离散无曲率判定：
+  \[
+  AdditiveFactorizablePhase(\theta)
+  \leftrightarrow
+  \forall a b i j,\ \kappa_{abij}=0
+  \]
+- 结论：纯 PPS 继承相位不能给 CP；CP 需要不可分解/不可积相位曲率，与既有 holonomy defect 判据一致。
+- 编译成功，无 sorry/admit；新增 `theory-pps-holonomy-cp.md` 并补 index/log。
+
 ## ★ 2026-12-14 session：PPS 形式化骨架
 
 - 并行新增三个 Lean 模块：
@@ -2974,3 +2992,11 @@ leo 方向：「不是从四种力开始，而是从空间流动开始，从构�
 - 修复：贴片阻容焊盘间距 0、D2PAK 焊盘重叠、QFP48 角距 0.141、过孔盘压异网铜、空记录覆盖 bug、幽灵铜重合段。
 - 3D：`src/model3d.py` 生成 sculta 整机 2682 零件（基板 watertight / 非流形 0 / 亏格 4）+ 核心分册 + 渲染/蓝图。
 - 未定项保持：匝数 / 电流 / 频率 / 线径 / R_coil / MPN / 真实芯片引脚（自定义占位）；无铺铜；未改 Lean。
+
+## BLU v0 PCB v0.1 增量（2026-12-14）
+
+- 真实引脚参考选型：IR2104S / INA181A3 / TLV1701 / STM32F103C8T6 / AMS1117-3.3，netmap 重写 + MPN 填入 BOM。
+- 底层 GND 铺铜 7303.6 mm²（983 矩形，浮铜丢弃 508.8 mm²）+ PGND 散热岛 783.0 mm²（24 过孔）。
+- 重布线：61/61 单连通、失败 0、走线 2248 / 过孔 230 / 拆线 3 次；DRC 0 ERROR/1 WARN。
+- Gerber 重出（B_Cu 2413 图元 / PTH 265 孔）；`verify_gerber.py` 回读 PASS；tracespace 在线目检截图 4 张 + 清单。
+- 3D 重渲染：3914 零件（新增 pour 组）。

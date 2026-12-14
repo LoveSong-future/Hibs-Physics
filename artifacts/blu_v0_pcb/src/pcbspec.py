@@ -303,12 +303,15 @@ def build():
     add("R8", "0805", "10 k", 67.5, 53, rot=90, netmap={"1": GBL, "2": PGND})
 
     # ================= C 区 栅极驱动与自举 =================
-    add("U1", "soic8", "半桥驱动 A", 58, 44, pads_=(fp_soic(8)[0], 5.5, 5.5), netmap={
-        "1": PWM_A, "2": SD, "3": VDRV, "4": "DRV_A_HO", "5": PHA, "6": "DRV_A_LO",
-        "7": PGND, "8": VBA}, desc="半桥栅极驱动器 A（自举）", silk=6.2)
-    add("U2", "soic8", "半桥驱动 B", 58, 33, pads_=(fp_soic(8)[0], 5.5, 5.5), netmap={
-        "1": PWM_B, "2": SD, "3": VDRV2, "4": "DRV_B_HO", "5": PHB, "6": "DRV_B_LO",
-        "7": PGND, "8": VBB}, desc="半桥栅极驱动器 B", silk=6.2)
+    # IR2104S（SOIC-8）真实引脚：1=VCC 2=IN 3=SD 4=COM 5=LO 6=VS 7=HO 8=VB
+    add("U1", "soic8", "IR2104S 半桥驱动 A", 58, 44, pads_=(fp_soic(8)[0], 5.5, 5.5),
+        mpn="IR2104STRPBF", netmap={
+        "1": VDRV, "2": PWM_A, "3": SD, "4": PGND, "5": "DRV_A_LO", "6": PHA,
+        "7": "DRV_A_HO", "8": VBA}, desc="半桥栅极驱动器 A（IR2104S，自举）", silk=6.2)
+    add("U2", "soic8", "IR2104S 半桥驱动 B", 58, 33, pads_=(fp_soic(8)[0], 5.5, 5.5),
+        mpn="IR2104STRPBF", netmap={
+        "1": VDRV2, "2": PWM_B, "3": SD, "4": PGND, "5": "DRV_B_LO", "6": PHB,
+        "7": "DRV_B_HO", "8": VBB}, desc="半桥栅极驱动器 B（IR2104S）", silk=6.2)
     add("D3", "sma", "自举二极管", 66, 47, rot=90, netmap={"1": VDRV, "2": VBA}, desc="自举 A")
     add("D4", "sma", "自举二极管", 66, 36, rot=90, netmap={"1": VDRV2, "2": VBB}, desc="自举 B")
     add("C5", "0805", "1 µF / 25 V", 62, 50, netmap={"1": VBA, "2": PHA}, desc="自举电容 A")
@@ -329,15 +332,19 @@ def build():
     add("R18", "0603", "10 Ω", 97.5, 70, rot=90, netmap={"1": PGND, "2": "ISENSE_N"})
     add("C7", "0603", "100 nF", 101, 74, rot=90, netmap={"1": "ISENSE_P", "2": "ISENSE_N"},
         desc="采样差分滤波")
-    add("U3", "sot23-6", "电流采样放大 G=50", 106, 74, netmap={
-        "1": "ISENSE_P", "2": AGND, "3": "ISENSE_N", "4": ISENSE, "5": V3, "6": ISREF},
-        desc="电流采样放大器（参考 INA181 级）", silk=3.2)
+    # INA181A3（SOT-23-6 DBV）真实引脚：1=OUT 2=GND 3=IN+ 4=IN− 5=REF 6=VS；A3 增益 50
+    add("U3", "sot23-6", "INA181A3 电流采样 G=50", 106, 74,
+        mpn="INA181A3IDBVR", netmap={
+        "1": ISENSE, "2": AGND, "3": "ISENSE_P", "4": "ISENSE_N", "5": ISREF, "6": V3},
+        desc="电流采样放大器（INA181A3，SOT-23-6，G=50，双向）", silk=3.2)
     add("R31", "0603", "10 k", 112, 78, rot=90, netmap={"1": V3, "2": ISREF}, desc="CSA REF 偏置 1/2 Vcc")
     add("R32", "0603", "10 k", 112, 70, rot=90, netmap={"1": ISREF, "2": AGND})
     add("C26", "0603", "100 nF", 115.5, 74, rot=90, netmap={"1": ISREF, "2": AGND})
-    add("U4", "sot23-5", "比较器（过流）", 106, 62, netmap={
-        "1": COMPIN, "2": V3, "3": AGND, "4": COMPO, "5": VREF},
-        desc="硬件过流比较器，开漏输出", silk=3.2)
+    # TLV1701（SOT-23-5 DBV）真实引脚：1=IN+ 2=V− 3=IN− 4=OUT(开漏) 5=V+
+    add("U4", "sot23-5", "TLV1701 比较器（过流）", 106, 62,
+        mpn="TLV1701AIDBVR", netmap={
+        "1": COMPIN, "2": AGND, "3": VREF, "4": COMPO, "5": V3},
+        desc="硬件过流比较器（TLV1701，开漏输出，2.2–36 V）", silk=3.2)
     add("R12", "0603", "10 k", 100, 66, rot=90, netmap={"1": V3, "2": VREF})
     add("R13", "0603", "3.3 k", 100, 58, rot=90, netmap={"1": VREF, "2": AGND})
     add("R19", "0603", "100 k", 112, 62, rot=90, netmap={"1": COMPO, "2": VREF}, desc="迟滞反馈")
@@ -347,25 +354,32 @@ def build():
     add("C8", "0603", "100 nF", 109, 68, netmap={"1": V3, "2": AGND})
 
     # ================= E 区 逻辑电源 =================
-    add("U6", "sot223", "LDO 3.3 V", 108, 44, netmap={"1": GND, "2": V3, "3": VBUS, "4": V3},
-        desc="3.3 V LDO（参考 AMS1117-3.3 级）", silk=7.2)
+    # AMS1117-3.3（SOT-223）真实引脚：1=GND 2=VOUT 3=VIN 4=TAB(VOUT)
+    add("U6", "sot223", "AMS1117-3.3 LDO", 108, 44,
+        mpn="AMS1117-3.3", netmap={"1": GND, "2": V3, "3": VBUS, "4": V3},
+        desc="3.3 V LDO（AMS1117-3.3，SOT-223）", silk=7.2)
     add("C16", "0805", "10 µF", 100, 47, netmap={"1": VBUS, "2": GND})
     add("C17", "0805", "10 µF", 108, 36, netmap={"1": V3, "2": GND})
     add("C18", "0603", "100 nF", 114, 40, rot=90, netmap={"1": V3, "2": GND})
     add("C29", "0805", "10 µF", 114, 47, rot=90, netmap={"1": VBUS, "2": GND}, desc="LDO 输入储能")
 
     # ================= F 区 MCU =================
-    add("U5", "qfp48", "MCU（参考 STM32F103C8 级）", 84, 18, netmap={
+    # STM32F103C8T6（LQFP48）真实引脚按丝印 1..48：1 VBAT, 5/6 PD0/PD1 OSC, 7 NRST,
+    # 8 VSSA, 9 VDDA, 10..16 PA0..PA6(ADC0..3/FREQ_IN), 18 PB0, 21/22 PB10/PB11(USART3),
+    # 23/24 VSS/VDD, 29/30 PA8/PA9(TIM1_CH1/2), 32 PA11, 34 PA13(SWDIO), 37 PA14(SWCLK),
+    # 41..43 PB5/PB6/PB7(I2C1), 44 BOOT0, 47/48 VSS/VDD；20 PB2/BOOT1 接 GND。
+    add("U5", "qfp48", "STM32F103C8T6 MCU", 84, 18,
+        mpn="STM32F103C8T6", netmap={
         "1": V3, "2": LED_RUN, "3": "NC", "4": "NC", "5": "XTAL_IN", "6": "XTAL_OUT",
         "7": "NRST", "8": AGND, "9": "VDDA", "10": ISENSE, "11": VBUS_S,
         "12": "ADC_TCOIL", "13": "ADC_TFET", "14": "NC", "15": "NC", "16": "FREQ_IN",
-        "17": "NC", "18": ESTOP, "19": "NC", "20": "NC", "21": "UART_TX", "22": "UART_RX",
+        "17": "NC", "18": ESTOP, "19": "NC", "20": GND, "21": "UART_TX", "22": "UART_RX",
         "23": GND, "24": V3, "25": "NC", "26": "NC", "27": "NC", "28": "NC",
         "29": PWM_A, "30": PWM_B, "31": "NC", "32": "EN_GATE", "33": "NC",
         "34": "SWDIO", "35": GND, "36": V3, "37": "SWCLK", "38": "NC",
         "39": "NC", "40": "NC", "41": "IMU_INT", "42": "IMU_SCL", "43": "IMU_SDA",
         "44": "BOOT0", "45": "NC", "46": "NC", "47": GND, "48": V3},
-        desc="主控 MCU（PWM / ADC / 看门狗）", silk=8.4)
+        desc="主控 MCU（STM32F103C8T6，LQFP48；PWM/ADC/I2C/USART/SWD）", silk=8.4)
     for ref, x, y in [("C9", 90, 28), ("C10", 90, 8), ("C11", 76, 28), ("C12", 72, 8)]:
         add(ref, "0603", "100 nF", x, y, rot=90, netmap={"1": V3, "2": GND}, desc="VDD 去耦")
     add("C13", "0805", "4.7 µF", 97.5, 30.5, rot=90, netmap={"1": V3, "2": GND})

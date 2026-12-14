@@ -95,3 +95,6 @@ session-20261214-blu-pcb-zip,local,ProjectionPhysics,artifact,blu_v0_pcb_fab.zip
 session-20261214-blu-pcb-3d,local,ProjectionPhysics,artifact,3d,artifacts/blu_v0_pcb/3d/,compiled,docs/wiki/design-blu-v0-pcb.md,sculta 3D 装配 2682 零件 + glb + iso/quad png + 蓝图 svg + core 分册
 session-20261214-blu-pcb-readme,local,ProjectionPhysics,artifact,README.md,artifacts/blu_v0_pcb/README.md,compiled,docs/wiki/design-blu-v0-pcb.md,复现命令 + 依据表 + 自定义引脚约定 + 未定项 + 诚实边界
 session-20261214-blu-pcb-src,local,ProjectionPhysics,artifact,src,artifacts/blu_v0_pcb/src/,compiled,docs/wiki/design-blu-v0-pcb.md,pcbspec/check/router/gerber/bom/model3d/package 生成脚本（唯一权威源）
+session-20261214-blu-pcb-checklist,local,ProjectionPhysics,artifact,checklist.md,artifacts/blu_v0_pcb/inspection/checklist.md,compiled,docs/wiki/design-blu-v0-pcb.md,在线查看器目检清单 + tracespace 截图索引 + 下单前人工确认项
+session-20261214-blu-pcb-tracespace,local,ProjectionPhysics,artifact,inspection,artifacts/blu_v0_pcb/inspection/,compiled,docs/wiki/design-blu-v0-pcb.md,tracespace view 在线查看器截图 4 张（overview top/bottom, top/bottom copper）
+session-20261214-blu-pcb-verify-gerber,local,ProjectionPhysics,artifact,verify_gerber.py,artifacts/blu_v0_pcb/src/verify_gerber.py,compiled,docs/wiki/design-blu-v0-pcb.md,Gerber/钻孔回读自检脚本（9 文件解析/范围/数量核对，PASS）

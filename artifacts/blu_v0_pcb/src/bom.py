@@ -164,8 +164,9 @@ def fab_notes(route):
         "",
         "## 4 明确未做 / 待标定",
         "",
-        "1. **无铺铜**：GND/PGND/AGND/3V3 连通性全部由走线承担（已复核）。",
-        "   铺铜（散热/EMI）列为 v0.1；届时需重跑 `check.py` 的铜-铜间距复核。",
+        "1. **v0.1 铺铜**：底层整板 GND 铺铜 + H 桥区底层 PGND 散热岛（带散热过孔）。",
+        "   铺铜是补充（散热/回流/屏蔽）：GND/PGND 连通性仍由走线与过孔承担并已复核；",
+        "   被异网铜切断的孤立浮铜已按连通性剔除（dropped 见 §5）；顶层不铺铜。",
         "2. **丝印无量号字符**：本机无 stroke 字体依赖，位号以 `assembly/cpl.csv` 为准；",
         "   丝印只给本体框与 1 脚点，手工装配请对照 cpl.csv。",
         "3. **模拟地/数字地单点**：`AGND` 独立成网，仅经 `R39`（0 Ω）连 `GND`；",
@@ -185,6 +186,13 @@ def fab_notes(route):
     if route["summary"].get("dropped_segments"):
         lines.append("* 幽灵铜审计：剔除 " + str(route["summary"]["dropped_segments"])
                      + " 段未落进铜图的几何段（`_paint` 冲突段，已不写入 Gerber）。")
+    for po in route.get("pours", []):
+        kind = "散热岛" if po.get("kind") == "thermal" else "铺铜"
+        lay = "底层" if po.get("layer") == 1 else "顶层"
+        extra = f"，散热过孔 {po.get('vias', 0)} 个" if po.get("kind") == "thermal" else ""
+        lines.append(f"* {kind} `{po['net']}`（{lay}）：{po.get('area_mm2', 0)} mm²，"
+                     f"矩形 {len(po.get('rects', []))} 个，"
+                     f"孤立丢弃 {po.get('dropped_mm2', 0)} mm²{extra}")
     if route["summary"]["failures"]:
         lines.append("* **未布通网络**（必须人工处理后再下单）：")
         for net, why in route["summary"]["failures"]:

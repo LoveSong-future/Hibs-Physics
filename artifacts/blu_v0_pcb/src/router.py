@@ -47,18 +47,19 @@ VIA_DRILL = 0.20
 VIA_PAD = 0.35
 STUB_W = 0.25           # QFP 扇出短线宽度
 
-# 铺铜（单 BLU v0）：底层整板 GND。铺铜不是"画一个矩形"——它由 blk 的可走格
-# 逐格取反得到，所以对每个异网焊盘/走线/过孔都自动留出隔离带，不需要 LPC 挖孔。
-# 好处：GND（37 个焊盘）不再占用布线通道，把 2 层板最紧张的资源让给信号。
+# 铺铜（v0.1）：底层整板 GND + H 桥功率区底层 PGND 散热岛。
+# 铺铜是**补充**（散热/回流/屏蔽）：GND/PGND 的电气连通性仍由走线与过孔承担，
+# 因此铺铜被异网走线切成小块也不会造成开路；孤立铜块（不接任何本网铜）会被丢弃。
 POURS = [] if os.environ.get("BLU_POUR", "1") == "0" else [
-    ("GND", 0, (1.5, 1.5, 118.5, 88.5)),    # net, layer(0=top / 1=bottom), 外接框
-    ("GND", 1, (1.5, 1.5, 118.5, 88.5)),
-    ("AGND", 1, (87.0, 51.0, 117.0, 87.0)),  # 采样/比较器模拟地，单独一块
+    ("GND", 1, (1.5, 1.5, 118.5, 88.5)),          # net, layer(1=bottom), 外接框
 ]
-POUR_NETS = {n for n, _L, _r in POURS}
-POUR_STEP = 0.25
+THERMAL = [] if os.environ.get("BLU_POUR", "1") == "0" else [
+    ("PGND", 1, (52.0, 55.0, 84.0, 81.0)),        # H 桥区 PGND 散热岛
+]
+POUR_NETS = set()        # v0.1：不跳过任何网络的走线（铺铜不承担连通性）
+POUR_STEP = 0.125
 # 先布这些"必须横穿整板"的网络，再布细间距信号：反过来会把它们切成十几块。
-EARLY_NETS = {"3V3", "AGND", "GND"}        # 铺铜格（细分格会生成过多矩形；0.25 已足够贴合）
+EARLY_NETS = {"3V3", "AGND", "GND"}
 
 EMPTY = -1
 NONET = -2              # 无网络焊盘：任何网络都不得进入
@@ -302,64 +303,124 @@ class Router:
             self.zone_conn[net] = {"pads": n_pad, "connected": n_ok,
                                   "missing": missing}
 
-    # ------------------------------------------------------------ 铺铜
-    def pour(self):
-        """按 **blk 的可走格** 生成铺铜矩形（布线之后调用）。
+    # ------------------------------------------------------------ 铺铜 / 散热岛 (v0.1)
+    def _fill_region(self, net, L, rect, with_isolation=False):
+        """把 rect 内的可走空格填成本网铜（铺铜 / 散热岛）。
 
-        铺铜 = (EMPTY | 本网) 的格点集合。异网铜、外扩隔离环、板边内缩全部由
-        blk 表达，所以铺铜边界天生 DRC 干净，Gerber 里不需要 LPC 挖孔。
+        * allow = 空格且 blk 为 EMPTY 或本网：异网铜与异网禁入环都已在 blk 里，
+          填出来的铜天生带隔离，Gerber 里不需要 LPC 挖孔。
+        * 只保留**碰到已有本网铜**（焊盘/走线/过孔）的连通块：孤立浮铜会被丢掉，
+          避免天线效应，也保证 verify 的连通性不被破坏。
+        * with_isolation=True 时给填出的铜外扩隔离环（只写 EMPTY 格），后填的
+          GND 铺铜会自动避开散热岛 0.375 mm。
         """
-        self.pours = []
-        for net, L, rect in POURS:
-            nid = self.net_id[net]
-            step = POUR_STEP
-            f = int(round(step / STEP)) or 1
-            iy0 = int(math.ceil(rect[1] / STEP))
-            ix0 = int(math.ceil(rect[0] / STEP))
-            iy1 = int(math.floor(rect[3] / STEP))
-            ix1 = int(math.floor(rect[2] / STEP))
-            sub = self.blk[L][iy0:iy1 + 1, ix0:ix1 + 1]
-            allow = (sub == EMPTY) | (sub == nid)
-            if f > 1:
-                H = allow.shape[0] // f * f
-                W = allow.shape[1] // f * f
-                allow = allow[:H, :W].reshape(H // f, f, W // f, f).all(axis=(1, 3))
-            metsub = self.met[L][iy0:iy1 + 1, ix0:ix1 + 1]
-            metsub[allow.repeat(f, 0).repeat(f, 1)[:metsub.shape[0], :metsub.shape[1]]] = nid
-            rects = self._mask_rects(allow, iy0, ix0, f)
-            area = sum((r[2] - r[0]) * (r[3] - r[1]) for r in rects)
-            self.pours.append({"net": net, "layer": L, "rects": rects,
-                               "area_mm2": round(area, 1)})
-
-    def stitch_grid(self, net, pitch=7.0, rad=3.2):
-        """在铺铜上按网格补缝合过孔，把上下两层铜皮与各块铜岛缝在一起。"""
         nid = self.net_id[net]
-        placed = 0
-        gy = 4.0
-        while gy < S.BOARD_H - 4.0:
-            gx = 4.0
-            while gx < S.BOARD_W - 4.0:
-                best = None
-                for rr in np.arange(0.0, rad, 0.5):
-                    for k in range(8):
-                        ang = k * math.pi / 4
-                        x, y = gx + rr * math.cos(ang), gy + rr * math.sin(ang)
-                        if not self._on_pour(net, x, y, inset=1.2):
-                            continue
-                        if not self._via_site_ok(net, x, y):
-                            continue
-                        best = (x, y)
-                        break
-                    if best:
-                        break
-                if best:
-                    iy, ix = cell_of(*best)
-                    self._add_via(net, iy, ix,
-                                  int(math.ceil((CLEAR + VIA_PAD / 2) / STEP)))
-                    placed += 1
-                gx += pitch
-            gy += pitch
-        return placed
+        iy0 = int(math.ceil(rect[1] / STEP))
+        ix0 = int(math.ceil(rect[0] / STEP))
+        iy1 = int(math.floor(rect[3] / STEP))
+        ix1 = int(math.floor(rect[2] / STEP))
+        sub_blk = self.blk[L][iy0:iy1 + 1, ix0:ix1 + 1]
+        sub_met = self.met[L][iy0:iy1 + 1, ix0:ix1 + 1]
+        allow = (((sub_blk == EMPTY) | (sub_blk == nid))
+                 & ((sub_met == EMPTY) | (sub_met == nid)))
+        if not allow.any():
+            return None
+        lab, _n = ndimage.label(allow, structure=self._struct)
+        attached = set(np.unique(lab[sub_met == nid]).tolist()) - {0}
+        kept = np.isin(lab, list(attached)) if attached else np.zeros_like(allow)
+        dropped_mm2 = round(int(allow.sum() - kept.sum()) * STEP * STEP, 1)
+        if not kept.any():
+            return {"net": net, "layer": L, "rects": [], "area_mm2": 0.0,
+                    "dropped_mm2": dropped_mm2, "kept_fragments": 0}
+        sub_met[kept] = nid
+        sub_blk[kept] = nid
+        if with_isolation:
+            k_iso = int(math.ceil((CLEAR + STEP) / STEP))
+            ey0, ey1 = max(0, iy0 - k_iso), min(NY - 1, iy1 + k_iso)
+            ex0, ex1 = max(0, ix0 - k_iso), min(NX - 1, ix1 + k_iso)
+            wide = np.zeros((ey1 - ey0 + 1, ex1 - ex0 + 1), dtype=bool)
+            wide[iy0 - ey0:iy0 - ey0 + kept.shape[0],
+                 ix0 - ex0:ix0 - ex0 + kept.shape[1]] = kept
+            dil = ndimage.binary_dilation(wide, structure=_disk(k_iso))
+            blkw = self.blk[L][ey0:ey1 + 1, ex0:ex1 + 1]
+            blkw[dil & (blkw == EMPTY)] = nid
+        rects = self._mask_rects(kept, iy0, ix0, 1)
+        area = sum((r[2] - r[0]) * (r[3] - r[1]) for r in rects)
+        return {"net": net, "layer": L, "rects": rects,
+                "area_mm2": round(area, 1), "dropped_mm2": dropped_mm2,
+                "kept_fragments": len(attached), "mask": (iy0, ix0, kept)}
+
+    def thermal_islands(self):
+        """H 桥功率区底层 PGND 散热岛 + 散热过孔（在 pour() 之前调用）。"""
+        self.pours = []
+        k_via = int(math.ceil((CLEAR + VIA_PAD / 2) / STEP))
+        for net, L, rect in THERMAL:
+            info = self._fill_region(net, L, rect, with_isolation=True)
+            if info is None:
+                continue
+            info["kind"] = "thermal"
+            nvia = 0
+            mask = info.pop("mask", None)
+            if info["rects"] and mask is not None:
+                iy0, ix0, kept = mask
+                nid = self.net_id[net]
+                pitch = 5.0
+                gy = rect[1] + 2.5
+                while gy < rect[3] - 1.5:
+                    gx = rect[0] + 2.5
+                    while gx < rect[2] - 1.5:
+                        best = None
+                        for dr in (0.0, 0.6, 1.2, 1.8):
+                            for k in range(8):
+                                ang = k * math.pi / 4
+                                x = gx + dr * math.cos(ang)
+                                y = gy + dr * math.sin(ang)
+                                if not (rect[0] <= x <= rect[2]
+                                        and rect[1] <= y <= rect[3]):
+                                    continue
+                                iy, ix = cell_of(x, y)
+                                if not (0 <= iy - iy0 < kept.shape[0]
+                                        and 0 <= ix - ix0 < kept.shape[1]):
+                                    continue
+                                if not kept[iy - iy0, ix - ix0]:
+                                    continue
+                                if not self._via_site_ok(net, x, y):
+                                    continue
+                                cells = self._disk_cells(iy, ix, VIA_PAD / 2)
+                                ok = True
+                                for LL in (0, 1):
+                                    for (yy, xx) in cells:
+                                        m = self.met[LL][yy, xx]
+                                        if m != EMPTY and m != nid:
+                                            ok = False
+                                            break
+                                    if not ok:
+                                        break
+                                if ok:
+                                    best = (x, y)
+                                    break
+                            if best:
+                                break
+                        if best:
+                            iy, ix = cell_of(*best)
+                            self._add_via(net, iy, ix, k_via)
+                            nvia += 1
+                        gx += pitch
+                    gy += pitch
+            info["vias"] = nvia
+            self.pours.append(info)
+        return self.pours
+
+    def pour(self):
+        """底层整板 GND 铺铜（在 thermal_islands() 之后调用）。"""
+        for net, L, rect in POURS:
+            info = self._fill_region(net, L, rect, with_isolation=True)
+            if info is None:
+                continue
+            info.pop("mask", None)
+            info["kind"] = "pour"
+            self.pours.append(info)
+        return self.pours
 
     @staticmethod
     def _mask_rects(mask, iy0, ix0, f):
@@ -860,6 +921,9 @@ class Router:
             self.failures.append((net, self._fail_reason))
             self.replay()        # 丢掉该网的半成品铜，避免挡住后面的网
         self.audit_segments()
+        # v0.1 铺铜：先散热岛（带隔离环），再整板 GND 铺铜（自动避开散热岛）
+        self.thermal_islands()
+        self.pour()
         # 收尾自检：状态与失败列表必须一致（历史上出现过"复核 OPEN 却不在失败列表"）
         fail_nets = {n for n, _w in self.failures}
         for net in self.net_names:
@@ -869,13 +933,6 @@ class Router:
             if k > 1 and net not in fail_nets:
                 self.failures.append((net, f"复核不一致（余 {k - 1} 岛）"))
                 fail_nets.add(net)
-        self.pour()
-        for net in sorted(POUR_NETS):
-            n = self.stitch_grid(net)
-            if PROGRESS:
-                print(f"    [pour] {net} 缝合过孔 {n}", file=sys.stderr, flush=True)
-            self.route_net(net, max_rounds=80)
-            self.moves.setdefault(net, list(self._rec))
         return self.summary()
 
     def audit_segments(self):

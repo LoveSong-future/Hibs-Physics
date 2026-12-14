@@ -28,7 +28,7 @@
 27,1,J2,SWD,hdr4,参考选型（待标定）,SWD 调试口 1×4,Top
 28,1,J7,UART,hdr4,参考选型（待标定）,调试 UART 1×4,Top
 29,1,J8,IMU,hdr6,参考选型（待标定）,IMU I2C + 中断 1×6,Top
-30,1,U5,MCU（参考 STM32F103C8 级）,qfp48,参考选型（待标定）,主控 MCU（PWM / ADC / 看门狗）,Top
+30,1,U5,STM32F103C8T6 MCU,qfp48,STM32F103C8T6,主控 MCU（STM32F103C8T6，LQFP48；PWM/ADC/I2C/USART/SWD）,Top
 31,2,C1 C2,470 µF / 25 V,radial,参考选型（待标定）,470 µF / 25 V,Top
 32,1,J1,VIN 5–12 V,screw2,参考选型（待标定）,母线输入端子 5.08 mm,Top
 33,1,J9,线圈 OUT_A/OUT_B,screw2,参考选型（待标定）,双线圈端子（L1↻ 串 L2↺）,Top
@@ -36,11 +36,11 @@
 35,2,D3 D4,自举二极管,sma,参考选型（待标定）,自举 A,Top
 36,1,D8,12 V 齐纳,smb,参考选型（待标定）,栅源钳位，限制 Vgs ≤ 12 V,Top
 37,1,D2,TVS 单向 18 V,smb,参考选型（待标定）,母线过压钳位,Top
-38,1,U1,半桥驱动 A,soic8,参考选型（待标定）,半桥栅极驱动器 A（自举）,Top
-39,1,U2,半桥驱动 B,soic8,参考选型（待标定）,半桥栅极驱动器 B,Top
-40,1,U6,LDO 3.3 V,sot223,参考选型（待标定）,3.3 V LDO（参考 AMS1117-3.3 级）,Top
-41,1,U4,比较器（过流）,sot23-5,参考选型（待标定）,硬件过流比较器，开漏输出,Top
-42,1,U3,电流采样放大 G=50,sot23-6,参考选型（待标定）,电流采样放大器（参考 INA181 级）,Top
+38,1,U1,IR2104S 半桥驱动 A,soic8,IR2104STRPBF,半桥栅极驱动器 A（IR2104S，自举）,Top
+39,1,U2,IR2104S 半桥驱动 B,soic8,IR2104STRPBF,半桥栅极驱动器 B（IR2104S）,Top
+40,1,U6,AMS1117-3.3 LDO,sot223,AMS1117-3.3,3.3 V LDO（AMS1117-3.3，SOT-223）,Top
+41,1,U4,TLV1701 比较器（过流）,sot23-5,TLV1701AIDBVR,硬件过流比较器（TLV1701，开漏输出，2.2–36 V）,Top
+42,1,U3,INA181A3 电流采样 G=50,sot23-6,INA181A3IDBVR,电流采样放大器（INA181A3，SOT-23-6，G=50，双向）,Top
 43,1,TP8,3V3,tp,参考选型（待标定）,测试点 3V3,Top
 44,1,TP10,AGND,tp,参考选型（待标定）,测试点 AGND,Top
 45,1,TP7,FAULT,tp,参考选型（待标定）,测试点 FAULT,Top

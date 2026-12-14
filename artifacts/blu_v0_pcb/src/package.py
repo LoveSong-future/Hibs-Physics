@@ -13,6 +13,7 @@ OUT = ROOT / "dist" / "blu_v0_pcb_fab.zip"
 INCLUDE = [
     "gerber",
     "assembly",
+    "inspection/checklist.md",
     "fab_notes.md",
     "README.md",
 ]

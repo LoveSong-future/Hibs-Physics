@@ -511,3 +511,11 @@
 ## [2026-12-14] 硬件 | BLU v0 bench 驱动板 PCB 工程包
 
 | 2026-12-14 | 硬件 | **新增 `design-blu-v0-pcb.md` + `artifacts/blu_v0_pcb/`** | leo：「补完 PCB 与电路设计，交付可下单 GERBER、BOM、制版/装配文件；只做一个 BLU 单元；分块要细；建模依据只用仓库既有文档，不新造物理参数；并更新 3D 样式」。依据 `02-circuit-topology.md` / `03-component-list.md` / `04-safety-state-machine.md` / `07-prototype-v0.md` 把单 BLU bench 驱动板落成 **108 元件 / 285 焊盘 / 61 网络**（7 分区 A–G）。板参数本模型自选：120×90 mm、2 层、1.6 mm FR-4、1 oz、圆角 R2.5、四角 M3 φ3.2。自研 2 层栅格 A*（STEP=0.125, CLEAR=0.15, 过孔 φ0.35/φ0.20）+ QFP48 单圈扇出 + 拆线重布；**最终 61/61 单连通、失败 0**（走线 2092 段、过孔 204、4 次拆线）；焊盘级 DRC **0 ERROR / 1 WARN**（`Q2.2↔R7.1` 0.175 mm）。产品：Gerber×7 + Excellon×2 + 分组 BOM（csv/xlsx）+ CPL + fab_notes + sculta 3D 装配（2682 零件 + 等轴测/四视图/蓝图 SVG/核心分册）+ `dist/blu_v0_pcb_fab.zip`。**过程中修掉的实体缺陷**：① `fp_chip` 两焊盘内沿相接（间距 0）② D2PAK 大焊盘压 1/3 脚 ③ QFP48 角焊盘净距 0.141 ④ 过孔盘覆盖相邻异网铜导致神秘 OPEN ⑤ 空记录覆盖 bug（复核 OPEN 却不在失败列表）⑥ 幽灵铜：GND/3V3 在 QFP48 顶排焊盘行重合 2 段已审计剔除。**诚实边界**：未用 KiCad/商业 EDA，未跑板厂 CAM/SI；U1–U4 为自定义引脚占位约定（非官方定义）；匝数/电流/频率/线径/R_coil/MPN 保持待标定；无铺铜（v0.1）、丝印无位号字符；3D 的本体高度/颜色为纯视觉示意。 | 新增 PCB 工程包 + 3D 模型 + 设计页，补 index/current-status/log/raw_sources；未改 Lean；门禁后 commit + push。 |
+
+## [2026-12-14] 形式化 | PPS 继承相位与 CP 曲率
+
+| 2026-12-14 | 形式化 | **新增 `PPSHolonomyCP.lean` + `theory-pps-holonomy-cp.md`** | leo：「确保数学干净的情况下，继续推进线索，之后 push」。证明 PPS 继承相位 \(\theta_{ai}=r_a+s_i\) 可分解、plaquette \(\kappa_{abij}=0\)；进一步证明可分解相位 ⇔ 所有 plaquette 为零。结论：纯 PPS 继承相位不能承载 CP；CP 需要不可分解/不可积相位曲率。 | `lake build ProjectionPhysics.Explorations.PPSHolonomyCP` 成功，无 sorry/admit；仍未构造真实 defect、未推出 \(\delta_{CP}\) 数值。门禁后 push。 |
+
+## [2026-12-14] 硬件 | BLU v0 PCB v0.1：铺铜 + 真实引脚 + 在线目检
+
+| 2026-12-14 | 硬件 | **更新 `design-blu-v0-pcb.md` / `artifacts/blu_v0_pcb/`（v0.1）** | 三件事：① **参考选型真实引脚**：U1/U2→IR2104S(SOIC-8)、U3→INA181A3(SOT-23-6)、U4→TLV1701(SOT-23-5 开漏)、U5→STM32F103C8T6(LQFP48 官方引脚，BOOT1/PB2 接 GND)、U6→AMS1117-3.3；netmap 全部按数据手册改写并填 MPN（换料须同步改 `pcbspec.py`）。② **v0.1 铺铜**：底层整板 GND 铺铜 7303.6 mm²（983 矩形，丢弃孤立浮铜 508.8 mm²）+ H 桥区底层 PGND 散热岛 783.0 mm²（67 矩形 + 24 散热过孔）；铺铜由 blk 反推自动隔离、只保留附着本网已有铜的连通块，连通性仍由走线承担。布线重跑：失败 0、**61/61 单连通**、走线 2248 段、过孔 230、拆线 3 次；DRC 0 ERROR/1 WARN。③ **在线目检**：tracespace view（客户端解析）加载 9 文件，4 张截图 + `inspection/checklist.md`；新增 `src/verify_gerber.py` 回读自检 **PASS**（板框 120×90，PTH 265/NPTH 4，B_Cu 含 1050 铺铜矩形）。3D 重渲染 3914 零件（含 pour 组）。 | 更新 README/设计页/inspection/raw_sources；未改 Lean；门禁后 commit + push。 |

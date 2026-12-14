@@ -198,6 +198,19 @@ def build_model(core=False):
                        f' | group("vias")')
         out.append("")
 
+    # ---- 04b 铺铜（v0.1）：底层 GND 铺铜 + PGND 散热岛
+    if route and route.get("pours"):
+        out.append("# ---------------------------------------------------------------- 06 铺铜（底层 GND + PGND 散热岛）")
+        for pi, po in enumerate(route["pours"]):
+            if po.get("layer") != 1:
+                continue
+            for j, (x0, y0, x1, y1) in enumerate(po.get("rects", [])):
+                cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+                out.append(f"pour_{pi}_{j} = "
+                           f"{box_part(x1 - x0, y1 - y0, T_COPPER, cx, cy, Z_BOT, 'copper')}"
+                           f' | group("pour")')
+        out.append("")
+
     # ---- 05 元件本体（按功能区）
     out.append("# ---------------------------------------------------------------- 05 元件本体（按功能区 A–G）")
     for c in S.C:

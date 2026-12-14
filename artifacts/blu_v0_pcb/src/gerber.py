@@ -8,11 +8,13 @@
 PCB 设计坐标原点在板左下角、y 轴朝下（与几何模型一致）；Gerber 是 y 轴朝上，
 所以输出统一做 y' = BOARD_H - y。所有层与 CPL 用同一套变换，不会出现镜像。
 
-本文件**只做数据搬运**：几何、网表、线宽全部来自 pcbspec.py / router.py，
+本文件**只做数据搬运**：几何、网表、线宽、铺铜矩形全部来自 pcbspec.py / router.py，
 这里不引入任何新的物理参数。
 
+v0.1：底层有整板 GND 铺铜 + H 桥区 PGND 散热岛（矩形 Flash 输出到 B_Cu）。
+
 明确不做（见 README §未定项 / §边界）：
-  * 不铺铜。GND/PGND/AGND/3V3 全部用走线承担连通性；铺铜列为 v0.1 事项。
+  * 不做顶层铺铜；GT 不铺铜（铺铜为补充，连通性仍由走线复核）。
   * 丝印不含位号字符（无 stroke 字体依赖），位号见 assembly/cpl.csv。
   * 不做阻抗控制 / 不指定表面处理（在 fab_notes.md 里给选项）。
 """
@@ -107,6 +109,16 @@ def emit_copper(route, layer, comps):
     for net, x, y, drill, pad in route["vias"]:
         gx, gy = G(x, y)
         gf.objects.append(Flash(gx, gy, CircleAperture(pad / 2, unit=MM)))
+    # v0.1 铺铜：底层 GND 铺铜 + PGND 散热岛（矩形填充，坐标同源 route.json）
+    for p in route.get("pours", []):
+        if p.get("layer") != layer:
+            continue
+        for x0, y0, x1, y1 in p.get("rects", []):
+            w, h = x1 - x0, y1 - y0
+            if w <= 0 or h <= 0:
+                continue
+            gx, gy = G((x0 + x1) / 2, (y0 + y1) / 2)
+            gf.objects.append(Flash(gx, gy, RectangleAperture(w, h, unit=MM)))
     return gf
 
 
