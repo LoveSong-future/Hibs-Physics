@@ -1,7 +1,7 @@
 ---
 title: Hibs-Physics 当前状态
 source: session
-last_confirmed: 2026-12-09
+last_confirmed: 2026-12-14
 audience: self
 stage: draft
 schema_version: 2
@@ -11,6 +11,16 @@ status: current
 ---
 
 # 当前状态
+
+## ★ 2026-12-14 session：AG-1 装置三维整机模型
+
+- 新增 `docs/wiki/design-antigravity-device-model.md` + `artifacts/antigravity_device/`：
+  用 sculta 0.4.6（`npx -y sculta-3d`）把三层同心架构与轴向分离判据落成 **49 零件 / 9 group** 的可渲染几何。
+- 全部零件 watertight、非流形边 0、亏格 28、体积 0.5470 m³；环心 \(z=\pm0.546163\) m 逐位对应 \(d^*=1.092326\) m。
+- 产物：`.glb` ×2、1600 px 等轴测 X 光壳渲染、四视图、1200×900 三视图 SVG 蓝图、核心分册渲染与蓝图。
+- **★ 建模逼出的口径分歧**：轴向 1.452 m 与 wiki 一致；径向 **1.514 m ≠ wiki 1.460 m**，多出的 0.054 m 全部是场/环包络之外的硬件栈（诊断口法兰 \(r=0.757\)、RMF 线圈 \(r=0.745\)）。不改 wiki 数值，只在页面登记「场包络 vs 整机外形」两种口径。
+- **诚实边界**：零新物理预言；μ 主动产生是空白输入端；`null_disc` 只是 \(z=0\) 一刀示意（真实零场面跨 \(z\in[-1.202,+1.600]\) m 且不对称）；TM2b / FC11 / FC5 三条红线未解决；材料/匝数/电流/频率未定；未做应力校核。
+- 40+ 条 `PART_INTERSECTION` 全是装配级穿壁，导出统一用 `--no-strict`。
 
 ## ★ 2026-12-09 session：场覆盖承载重构
 

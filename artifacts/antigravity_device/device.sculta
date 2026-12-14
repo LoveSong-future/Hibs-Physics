@@ -1,0 +1,210 @@
+# =====================================================================
+# 反引力约束双流环装置 AG-1 —— 整机分块模型
+# Sculta-Pipe / 单位 m / Z 轴 = 装置对称轴 / 原点 = 中性面场零点
+#
+# 所有数值来自仓库 wiki，不新造参数：
+#   design-two-flow-ring-axial.md      R_Cu=0.600, R_H=0.350, λ=1.5
+#                                      d* = 1.092326 m（有限截面修正）
+#                                      轴向包络 1.452 m / 径向包络 1.460 m
+#                                      B = 5.88 T（FC12 上界 6.686 T）
+#   design-two-flow-ring.md §1         t = 0.100, 截面半宽 0.030
+#   theory-antigravity-confinement §2  三层同心：D-T / 双流环 / RMF
+#   hardware-axes §2.2                 RMF 选频带 110.6–276.4 MHz
+#   theory-plasma-antigravity PA1–PA8  Cu:H 质量比 106:1
+#
+# 分块（group）：vessel / rings / rmf / theta / fuel / ports / feed / base / annot
+# =====================================================================
+units("m")
+
+# ---------------------------------------------------------------- 01 真空腔（半透明 X 光壳）
+# 筒体：内 0.650 / 外 0.676（环外缘 0.630 留 0.020 间隙）
+vessel_shell = pipe(0.676, 0.650, 1.1924)
+  | mat("shell", color=(0.58,0.70,0.84), metallic=0.65, roughness=0.28,
+        alpha=0.13, transmission=0.85, double_sided=true)
+  | smooth(40) | group("vessel")
+
+# 上/下封头：椭球穹顶 r=0.676 / 高 0.130（0.5962 + 0.130 = 0.7262 = 1.452/2）
+head_profile = [(0.676*sin(pi/2*i/8), 0.1300*cos(pi/2*i/8)) for i in range(9)]
+
+head_top = revolve(head_profile, segs=96) | move(0,0,0.5962)
+  | mat("shell", color=(0.58,0.70,0.84), metallic=0.65, roughness=0.28,
+        alpha=0.13, transmission=0.85, double_sided=true)
+  | smooth(35) | group("vessel")
+
+head_bot = revolve(head_profile, segs=96) | rot(180,0,0) | move(0,0,-0.5962)
+  | mat("shell", color=(0.58,0.70,0.84), metallic=0.65, roughness=0.28,
+        alpha=0.13, transmission=0.85, double_sided=true)
+  | smooth(35) | group("vessel")
+
+# 中平面法兰（不透明 —— 作为装配基准环）
+equator_flange = pipe(0.700, 0.676, 0.040)
+  | bevel(top_rim,0.003) | bevel(bottom_rim,0.003)
+  | mat("flange", color=(0.72,0.77,0.83), metallic=0.85, roughness=0.24)
+  | group("vessel")
+
+flange_bolts = cyl(0.009, 0.030) | rot(0,90,0) | move(0.703,0,0) | radial(12)
+  | mat("bolt", color=(0.82,0.83,0.85), metallic=0.92, roughness=0.22) | group("vessel")
+
+# ---------------------------------------------------------------- 02 双流环（核心）
+# Cu 慢流环：R=0.600，截面 0.060(径向) × 0.100(轴向)，z = −d*/2
+ring_cu = pipe(0.630, 0.570, 0.100)
+  | bevel(top_rim,0.004) | bevel(bottom_rim,0.004)
+  | move(0,0,-0.546163)
+  | mat("copper", color=(0.88,0.46,0.16), metallic=0.96, roughness=0.18)
+  | smooth(32) | group("rings")
+
+# H 快流环：R=0.350，截面 0.060 × 0.100，z = +d*/2
+ring_h = pipe(0.380, 0.320, 0.100)
+  | bevel(top_rim,0.004) | bevel(bottom_rim,0.004)
+  | move(0,0,0.546163)
+  | mat("hafnium", color=(0.80,0.87,0.93), metallic=0.88, roughness=0.12)
+  | smooth(32) | group("rings")
+
+# 环外箍带（机械夹持）
+ring_cu_collar = pipe(0.636, 0.629, 0.028) | move(0,0,-0.546163)
+  | mat("cu_dark", color=(0.52,0.28,0.10), metallic=0.90, roughness=0.38) | group("rings")
+ring_h_collar = pipe(0.386, 0.379, 0.028) | move(0,0,0.546163)
+  | mat("hf_dark", color=(0.52,0.60,0.68), metallic=0.88, roughness=0.26) | group("rings")
+
+# 径向定位支腿 + 夹块（每环 6 组）
+cu_struts = box(0.030,0.026,0.024) | move(0.645,0,-0.546163) | radial(6)
+  | mat("strut", color=(0.62,0.66,0.70), metallic=0.82, roughness=0.34) | group("rings")
+h_struts = box(0.264,0.026,0.024) | move(0.512,0,0.546163) | radial(6)
+  | mat("strut", color=(0.62,0.66,0.70), metallic=0.82, roughness=0.34) | group("rings")
+cu_clamps = box(0.030,0.058,0.130) | move(0.645,0,-0.546163) | radial(6)
+  | mat("clamp", color=(0.30,0.34,0.38), metallic=0.70, roughness=0.42) | group("rings")
+h_clamps = box(0.030,0.058,0.130) | move(0.407,0,0.546163) | radial(6)
+  | mat("clamp", color=(0.30,0.34,0.38), metallic=0.70, roughness=0.42) | group("rings")
+
+# 冷却支管（Cu 环 → 筒壁，6 组）
+cu_cool = tube([(0.636,0,-0.480),(0.664,0,-0.470),(0.672,0,-0.430)], r=0.007) | radial(6)
+  | mat("cool", color=(0.20,0.62,0.86), metallic=0.85, roughness=0.22) | group("rings")
+
+# ---------------------------------------------------------------- 03 RMF 旋转磁场鞍形线圈（4 组）
+# 半径 0.722，轴向 z ∈ [−0.200, +0.200]，环向扫 ±55°
+rmf_path = [(0.4215,-0.6021,0.200),(0.5288,-0.5105,0.200),(0.6164,-0.4003,0.200),
+            (0.6816,-0.2754,0.200),(0.7214,-0.1402,0.200),(0.7350,0.0000,0.200),
+            (0.7214,0.1402,0.200),(0.6816,0.2754,0.200),(0.6164,0.4003,0.200),
+            (0.5288,0.5105,0.200),(0.4215,0.6021,0.200),
+            (0.4215,0.6021,-0.200),(0.5288,0.5105,-0.200),(0.6164,0.4003,-0.200),
+            (0.6816,0.2754,-0.200),(0.7214,0.1402,-0.200),(0.7350,0.0000,-0.200),
+            (0.7214,-0.1402,-0.200),(0.6816,-0.2754,-0.200),(0.6164,-0.4003,-0.200),
+            (0.5288,-0.5105,-0.200),(0.4215,-0.6021,-0.200)]
+
+rmf_c1 = tube(rmf_path, r=0.010)
+  | mat("rmf", color=(0.58,0.35,0.90), metallic=0.75, roughness=0.22) | smooth(28) | group("rmf")
+rmf_c2 = tube(rmf_path, r=0.010) | rot(0,0,90)
+  | mat("rmf", color=(0.58,0.35,0.90), metallic=0.75, roughness=0.22) | smooth(28) | group("rmf")
+rmf_c3 = tube(rmf_path, r=0.010) | rot(0,0,180)
+  | mat("rmf", color=(0.58,0.35,0.90), metallic=0.75, roughness=0.22) | smooth(28) | group("rmf")
+rmf_c4 = tube(rmf_path, r=0.010) | rot(0,0,270)
+  | mat("rmf", color=(0.58,0.35,0.90), metallic=0.75, roughness=0.22) | smooth(28) | group("rmf")
+
+# 贯穿件（4 个，方位 45/135/225/315 的筒壁外侧）
+rmf_feed = box(0.026,0.062,0.080) | move(0.735,0,0.06) | rot(0,0,45) | radial(4)
+  | mat("ceramic", color=(0.90,0.88,0.82), metallic=0.05, roughness=0.72) | group("rmf")
+
+# ---------------------------------------------------------------- 04 θ 线圈（6 匝）与汇流条
+theta_1 = torus(0.700,0.010) | move(0,0,-0.560)
+  | mat("theta", color=(0.05,0.80,0.84), metallic=0.60, roughness=0.20) | smooth(30) | group("theta")
+theta_2 = torus(0.700,0.010) | move(0,0,-0.420)
+  | mat("theta", color=(0.05,0.80,0.84), metallic=0.60, roughness=0.20) | smooth(30) | group("theta")
+theta_3 = torus(0.700,0.010) | move(0,0,-0.280)
+  | mat("theta", color=(0.05,0.80,0.84), metallic=0.60, roughness=0.20) | smooth(30) | group("theta")
+theta_4 = torus(0.700,0.010) | move(0,0,0.280)
+  | mat("theta", color=(0.05,0.80,0.84), metallic=0.60, roughness=0.20) | smooth(30) | group("theta")
+theta_5 = torus(0.700,0.010) | move(0,0,0.420)
+  | mat("theta", color=(0.05,0.80,0.84), metallic=0.60, roughness=0.20) | smooth(30) | group("theta")
+theta_6 = torus(0.700,0.010) | move(0,0,0.560)
+  | mat("theta", color=(0.05,0.80,0.84), metallic=0.60, roughness=0.20) | smooth(30) | group("theta")
+
+# 汇流条（+X 侧纵向）+ 每匝引线夹
+theta_bus = box(0.024,0.024,1.060) | move(0.712,0,0)
+  | mat("cu_dark", color=(0.52,0.28,0.10), metallic=0.90, roughness=0.34) | group("theta")
+theta_taps = box(0.030,0.030,0.018) | move(0.712,0,-0.560) | rot(0,0,0)
+  | add(box(0.030,0.030,0.018) | move(0.712,0,-0.420))
+  | add(box(0.030,0.030,0.018) | move(0.712,0,-0.280))
+  | add(box(0.030,0.030,0.018) | move(0.712,0,0.280))
+  | add(box(0.030,0.030,0.018) | move(0.712,0,0.420))
+  | add(box(0.030,0.030,0.018) | move(0.712,0,0.560))
+  | mat("cu_dark", color=(0.52,0.28,0.10), metallic=0.90, roughness=0.34) | group("theta")
+
+# ---------------------------------------------------------------- 05 燃料区 / 场零点
+# D-T 等离子体柱（PA1–PA8：核心区）
+fuel_core = revolve([(0,0),(0.070,0),(0.098,0.028),(0.112,0.095),(0.112,0.555),
+                     (0.098,0.625),(0.070,0.655),(0,0.655)], segs=64)
+  | move(0,0,-0.3275)
+  | mat("dt", color=(1.00,0.42,0.78), metallic=0.0, roughness=0.45,
+        emissive=(0.95,0.18,0.55), alpha=0.92) | smooth(40) | group("fuel")
+
+# 约束边界鞘层（半透明）
+plasma_sheath = cyl(0.150, 1.000, segs=72) | move(0,0,0)
+  | mat("sheath", color=(0.35,0.70,1.00), metallic=0.0, roughness=0.60,
+        emissive=(0.10,0.30,0.60), alpha=0.16, transmission=0.55, double_sided=true)
+  | smooth(40) | group("fuel")
+
+# 中性面 / 场零点盘（示意，z = 0 过原点）
+null_disc = cyl(0.300, 0.003, segs=96) | move(0,0,0)
+  | mat("null", color=(0.10,0.95,1.00), metallic=0.0, roughness=0.35,
+        emissive=(0.05,0.60,0.70), alpha=0.40, transmission=0.40, double_sided=true)
+  | group("annot")
+
+# 零点盘外圈虚线环（强调"这不是硬件"）
+null_rim = torus(0.300, 0.0035) | move(0,0,0)
+  | mat("null", color=(0.10,0.95,1.00), metallic=0.0, roughness=0.35,
+        emissive=(0.05,0.60,0.70), alpha=0.75) | smooth(30) | group("annot")
+
+axis_marker = cyl(0.0035, 1.700, segs=20) | move(0,0,0)
+  | mat("axis", color=(1.00,0.85,0.15), metallic=0.0, roughness=0.50, alpha=0.55)
+  | group("annot")
+
+# ---------------------------------------------------------------- 06 诊断端口
+# 4 个径向端口（z = +0.340，方位 0/90/180/270）
+port_rad = pipe(0.048, 0.036, 0.100) | rot(0,90,0) | move(0.695,0,0.340) | radial(4)
+  | mat("port", color=(0.66,0.71,0.77), metallic=0.82, roughness=0.28) | group("ports")
+port_rad_fl = pipe(0.066, 0.046, 0.014) | rot(0,90,0) | move(0.750,0,0.340) | radial(4)
+  | mat("port", color=(0.72,0.77,0.83), metallic=0.82, roughness=0.26) | group("ports")
+
+# 2 个侧向观察窗（±Y，z = −0.340）
+viewport = pipe(0.058, 0.044, 0.110) | rot(90,0,0) | move(0,0.695,-0.340) | radial(2)
+  | mat("port", color=(0.66,0.71,0.77), metallic=0.82, roughness=0.28) | group("ports")
+glass = cyl(0.042, 0.008, segs=48) | rot(90,0,0) | move(0,0.750,-0.340) | radial(2)
+  | mat("glass", color=(0.40,0.72,0.92), metallic=0.10, roughness=0.08,
+        alpha=0.55, transmission=0.70) | group("ports")
+
+# 轴向诊断口（顶心）+ 探针
+port_axial = pipe(0.072, 0.058, 0.130) | move(0,0,0.725)
+  | mat("port", color=(0.66,0.71,0.77), metallic=0.82, roughness=0.28) | group("ports")
+port_axial_fl = pipe(0.094, 0.070, 0.014) | move(0,0,0.795)
+  | mat("port", color=(0.72,0.77,0.83), metallic=0.82, roughness=0.26) | group("ports")
+probe_rod = cyl(0.006, 0.330) | move(0,0,0.575)
+  | mat("probe", color=(0.95,0.78,0.15), metallic=0.88, roughness=0.20) | group("ports")
+probe_tip = sphere(0.014) | move(0,0,0.410)
+  | mat("probe", color=(0.95,0.78,0.15), metallic=0.88, roughness=0.20) | smooth(35) | group("ports")
+
+# ---------------------------------------------------------------- 07 电流引入 / 绝缘
+bus_cu = tube([(0.630,0,-0.546),(0.630,0,-0.640),(0.440,0,-0.700),(0.330,0,-0.780)], r=0.011)
+  | mat("copper", color=(0.88,0.46,0.16), metallic=0.96, roughness=0.18) | smooth(28) | group("feed")
+bus_h = tube([(0.380,0,0.546),(0.380,0,0.650),(0.310,0,0.700),(0.270,0,0.780)], r=0.009)
+  | mat("hafnium", color=(0.80,0.87,0.93), metallic=0.88, roughness=0.12) | smooth(28) | group("feed")
+
+feed_hv_cu = pipe(0.038,0.014,0.060) | rot(90,0,0) | move(0.440,0,-0.700)
+  | mat("ceramic", color=(0.90,0.88,0.82), metallic=0.05, roughness=0.72) | group("feed")
+feed_hv_h = pipe(0.034,0.012,0.060) | rot(90,0,0) | move(0.310,0,0.700)
+  | mat("ceramic", color=(0.90,0.88,0.82), metallic=0.05, roughness=0.72) | group("feed")
+
+# ---------------------------------------------------------------- 08 底座
+base_ring = pipe(0.520,0.440,0.050) | move(0,0,-0.800)
+  | mat("base", color=(0.20,0.22,0.25), metallic=0.55, roughness=0.58) | group("base")
+legs = box(0.058,0.058,0.150) | move(0.420,0,-0.900) | radial(4)
+  | mat("base", color=(0.20,0.22,0.25), metallic=0.55, roughness=0.58) | group("base")
+ribs = box(0.066,0.014,0.110) | move(0.470,0,-0.775) | radial(4)
+  | mat("base", color=(0.20,0.22,0.25), metallic=0.55, roughness=0.58) | group("base")
+anchor_bolts = cyl(0.012,0.020) | move(0.500,0,-0.882) | radial(8)
+  | mat("bolt", color=(0.82,0.83,0.85), metallic=0.92, roughness=0.22) | group("base")
+
+# ---------------------------------------------------------------- 09 铭牌
+nameplate = text3d("AG-1", height=0.032, depth=0.004) | rot(90,0,0) | move(-0.100,-0.682,0.470)
+  | mat("plate", color=(0.88,0.89,0.91), metallic=0.55, roughness=0.30) | group("annot")
+
+device_built = 1
