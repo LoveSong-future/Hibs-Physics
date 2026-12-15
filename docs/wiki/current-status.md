@@ -12,6 +12,22 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：PES 半角桥
+
+- 新增 `ProjectionPhysics/Explorations/PESHalfAngleBridge.lean`：把局部 focus defect 接到半角费米相位。
+- 定义：
+  \[
+  focusedHalfAnglePhase(\delta)(\theta)=halfAngleHelix(\theta+\delta)
+  \]
+- 证明 defect 不破坏半角闭合：
+  \[
+  IsFermionicF(focusedHalfAnglePhase(\delta))
+  \]
+- 证明非零 defect 同时给非零回路相位与半角费米相位。
+- 证明已有 `HalfAngleFocus` 可替换 hiddenPhase 为 focus defect 半角相位，仍保持费米型、中性与 neutrino-like。
+- 明确判死：defect 相位本身不推出 `HiddenNeutrino`；本模块不声明自然中存在非零 focus defect。
+- 编译成功，无 sorry/admit；新增 `theory-pes-half-angle-bridge.md` 并补 index/log。
+
 ## ★ 2026-12-15 session：PES 判死表
 
 - 新增 `ProjectionPhysics/Explorations/PESDeathRules.lean`：把前几何相位基底的“哪些猜想死了/哪些仍存活”写成可编译判死表。

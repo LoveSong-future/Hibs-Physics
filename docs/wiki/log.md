@@ -528,6 +528,10 @@
 
 | 2026-12-15 | 运维 | **BLU 硬件开发数据取消跟踪** | leo：「这些内容是私有数据，不能 push」→「已经把范围说清：就是 BLU 相关的硬件开发数据，已泄露的可以继续忽略、覆盖就行」。做法：**不追溯改写历史**，用一次提交把远端 HEAD 覆盖掉。`git rm --cached`（文件本地全保留）摘掉 `artifacts/blu_v0_pcb/`（38 个）、`docs/hardware/basic-lift-cell/`（9 个）、`artifacts/antigravity_device/`（3 个），以及 3 个 wiki 硬件设计页；3 页移到本地 `private/blu-hardware/`，`.gitignore` 新增 `private/` 并去掉重复的 `artifacts/` 行。`index.md` 里 4 条硬件页链接合并为 1 条「已私有化」说明；`current-status.md` 里 8 个 BLU/AG-1 段落（含铺铜面积、选型、整机尺寸等数字）正文统一改为私有化标记。 | 门禁 `wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` 全绿后 commit + push；本批不涉及 Lean 源码与数值脚本，未跑 `verify_all`。 |
 
+## [2026-12-15] 形式化 | PES 半角桥
+
+| 2026-12-15 | 形式化 | **新增 `PESHalfAngleBridge.lean` + `theory-pes-half-angle-bridge.md`** | leo：「继续按最干净的线索推进下去」。把局部 focus defect 接到半角费米相位：定义 focusedHalfAnglePhase(δ)(θ)=halfAngleHelix(θ+δ)，证明 defect 不破坏 σ=-1；非零 defect 同时给非零回路相位和半角费米相位；已有 HalfAngleFocus 可替换 hiddenPhase 后仍费米、中性、neutrino-like。判死：defect 本身不推出 HiddenNeutrino，本模块不声明自然中存在非零 defect。 | `lake build ProjectionPhysics.Explorations.PESHalfAngleBridge` 成功，无 sorry/admit；门禁后 push。 |
+
 ## [2026-12-15] 形式化 | PES 判死表
 
 | 2026-12-15 | 形式化 | **新增 `PESDeathRules.lean` + `theory-pes-death-rules.md`** | leo：「继续推进，看看哪些会死，哪些是正确的猜想」。把前几何相位基底路线写成判死表：单值势相位、defect=0、全局 defect 改质量、q/J/massFactor 读全局 defect、可分解相位造 CP 均判死；局部不可积 defect、半角焦点费米型、焦点持续、q/B 受控 R_ci 搜索仍存活。边界：本模块不声明自然中局部 defect 存在。 | `lake build ProjectionPhysics.Explorations.PESDeathRules` 成功，无 sorry/admit；门禁后 push。 |
