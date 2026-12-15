@@ -519,3 +519,7 @@
 ## [2026-12-14] 硬件 | BLU v0 PCB v0.1：铺铜 + 真实引脚 + 在线目检
 
 | 2026-12-14 | 硬件 | **更新 `design-blu-v0-pcb.md` / `artifacts/blu_v0_pcb/`（v0.1）** | 三件事：① **参考选型真实引脚**：U1/U2→IR2104S(SOIC-8)、U3→INA181A3(SOT-23-6)、U4→TLV1701(SOT-23-5 开漏)、U5→STM32F103C8T6(LQFP48 官方引脚，BOOT1/PB2 接 GND)、U6→AMS1117-3.3；netmap 全部按数据手册改写并填 MPN（换料须同步改 `pcbspec.py`）。② **v0.1 铺铜**：底层整板 GND 铺铜 7303.6 mm²（983 矩形，丢弃孤立浮铜 508.8 mm²）+ H 桥区底层 PGND 散热岛 783.0 mm²（67 矩形 + 24 散热过孔）；铺铜由 blk 反推自动隔离、只保留附着本网已有铜的连通块，连通性仍由走线承担。布线重跑：失败 0、**61/61 单连通**、走线 2248 段、过孔 230、拆线 3 次；DRC 0 ERROR/1 WARN。③ **在线目检**：tracespace view（客户端解析）加载 9 文件，4 张截图 + `inspection/checklist.md`；新增 `src/verify_gerber.py` 回读自检 **PASS**（板框 120×90，PTH 265/NPTH 4，B_Cu 含 1050 铺铜矩形）。3D 重渲染 3914 零件（含 pour 组）。 | 更新 README/设计页/inspection/raw_sources；未改 Lean；门禁后 commit + push。 |
+
+## [2026-12-15] 形式化 | θ→μ 换能测试接口
+
+| 2026-12-15 | 形式化 | **新增 `PhaseToMuTransducer.lean` + `theory-phase-to-mu-test.md`** | leo：「可以尝试推进线索，开始测试」。把最干净缺口 θ→μ 写成形式化测试：定义 R_ci=1/(1−μ)−1，证明 μ<1 下 R_ci 与 μ 一一对应、μ 改变 ⇔ R_ci 改变；纯 shiftPhase 驱动必失败；任何 θ→μ transducer 必须通过 R_ci bench。边界：不证明真实 transducer 存在，不给实验数值。 | `lake build ProjectionPhysics.Explorations.PhaseToMuTransducer` 成功，无 sorry/admit；门禁后 push。 |

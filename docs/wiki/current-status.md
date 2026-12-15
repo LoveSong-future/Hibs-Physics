@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：θ→μ 换能测试接口
+
+- 新增 `ProjectionPhysics/Explorations/PhaseToMuTransducer.lean`：把最干净缺口 θ→μ 写成形式化测试。
+- 证明：在 μ<1 下，R_ci 与 μ 一一对应；μ 改变 ⇔ R_ci 改变；纯 shiftPhase 驱动必失败。
+- 定义 `RciBenchPair`、`ThetaToMuTransducer`，证明任何 θ→μ transducer 必须在 R_ci bench 上通过。
+- 边界：不证明真实 transducer 存在，不给实验数值；只证明“若声称 θ→μ，则必须在 R_ci 上可见”。
+- 编译成功，无 sorry/admit；新增 `theory-phase-to-mu-test.md` 并补 index/log。
+
 ## ★ 2026-12-14 session：PPS 继承相位与 CP 曲率
 
 - 新增 `ProjectionPhysics/Explorations/PPSHolonomyCP.lean`：把 PPS 继承相位接到 plaquette CP 判据。

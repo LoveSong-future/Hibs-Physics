@@ -61,6 +61,7 @@
 - [theory-pregeometric-phase-substrate.md](./theory-pregeometric-phase-substrate.md) — **前几何相位基底**：借用 P=NP 的点种子扩张/超球面相位流/相位刚性，提出零点扩散→空间流→中微子半角隐相位的激进假设路线
 - [theory-pps-formalization.md](./theory-pps-formalization.md) — **PPS 形式化骨架**：PPSCore/PPSFlowBridge/PPSNeutrinoFocus 三个模块，把相位共振、Q_A 同步、半角焦点做成可编译接口
 - [theory-pps-holonomy-cp.md](./theory-pps-holonomy-cp.md) — **PPS 继承相位与 CP 曲率**：继承相位 ⇔ plaquette 为零；CP 需要不可分解/不可积相位曲率
+- [theory-phase-to-mu-test.md](./theory-phase-to-mu-test.md) — **θ→μ 换能测试**：R_ci 与 μ 在 μ<1 下一一对应；纯相位平移必失败；驱动有效必须在 R_ci 上可见
 - [theory-flow-gauge-dynamics.md](./theory-flow-gauge-dynamics.md) — **流动动力学与隐相位非阿贝尔规范结构**：\(Q_A\) 抹平动力学精确式、任意维隐相位纯规范联络/holonomy/plaquette；四维是 \(d=4\) 特例
 - [theory-neutral-hidden-oscillation.md](./theory-neutral-hidden-oscillation.md) — **电中性隐纤维环流**：零散度环流解释中微子电中性，流强给质量平方，环流取向给 ν/ν̄ 轻子号；弱手征仍未推出
 - [theory-neutrino-recombination.md](./theory-neutrino-recombination.md) — **中微子读出重组**：把电中性、质量、轻子号、PMNS CP、holonomy 非共轭读出打包；弱手征与三味仍未推出
