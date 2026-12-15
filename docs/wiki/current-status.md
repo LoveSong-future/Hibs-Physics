@@ -12,6 +12,18 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：θ→μ 探索协议
+
+- 新增 `ProjectionPhysics/Explorations/MuSearchProtocol.lean`：把探索目标写成可记录、可判死的结构。
+- 定义 `DriveParams` 坐标轴：\(B,f,current,radiusMismatch,axialGap,phase\)。
+- 定义 `GeometryWindow`、`RciObservation`、`ControlsOk`、`Significant`、`Candidate`、`ReplicatedSignal`。
+- 证明：
+  \[
+  \text{复现目标}\Rightarrow\text{探索目标}
+  \]
+- 明确边界：不声明真实候选或复现存在，不填实验数值。
+- 编译成功，无 sorry/admit；新增 `theory-mu-search-protocol.md` 并补 index/log。
+
 ## ★ 2026-12-15 session：R_ci 系统误差判死
 
 - 新增 `ProjectionPhysics/Explorations/RciSystematics.lean`：把 θ→μ bench 推进到系统误差识别层。
