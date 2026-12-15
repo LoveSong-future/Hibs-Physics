@@ -12,6 +12,24 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：PES defect 谱
+
+- 新增 `ProjectionPhysics/Explorations/PESDefectSpectrum.lean`：把 R_ci 扫参候选接回 PES 中微子构造。
+- 定义：
+  \[
+  DefectSpectrum=DriveParams\to\mathbb R
+  \]
+  \[
+  ZeroDefectSpectrum(D)\leftrightarrow\forall p,\ D(p)=0
+  \]
+- 定义 `FocusDefectCandidate`：bench 候选信号 + 参数处 defect 非零 + 焦点环路。
+- 证明：
+  - `FocusDefectCandidate ⇒ SearchGoal`；
+  - `FocusDefectCandidate ⇒ HalfAngleFocus`；
+  - `ZeroDefectSpectrum(D) ⇒ ¬FocusDefectCandidate(D)`。
+- 边界：不声明真实 defect 谱或 bench 候选存在，不给 \(D(p)\) 实验函数。
+- 编译成功，无 sorry/admit；新增 `theory-pes-defect-spectrum.md` 并补 index/log。
+
 ## ★ 2026-12-15 session：PES 焦点到中微子
 
 - 新增 `ProjectionPhysics/Explorations/PESFocusToNeutrino.lean`：合并半角相位桥与隐环流桥。

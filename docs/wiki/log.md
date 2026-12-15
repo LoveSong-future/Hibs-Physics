@@ -528,6 +528,10 @@
 
 | 2026-12-15 | 运维 | **BLU 硬件开发数据取消跟踪** | leo：「这些内容是私有数据，不能 push」→「已经把范围说清：就是 BLU 相关的硬件开发数据，已泄露的可以继续忽略、覆盖就行」。做法：**不追溯改写历史**，用一次提交把远端 HEAD 覆盖掉。`git rm --cached`（文件本地全保留）摘掉 `artifacts/blu_v0_pcb/`（38 个）、`docs/hardware/basic-lift-cell/`（9 个）、`artifacts/antigravity_device/`（3 个），以及 3 个 wiki 硬件设计页；3 页移到本地 `private/blu-hardware/`，`.gitignore` 新增 `private/` 并去掉重复的 `artifacts/` 行。`index.md` 里 4 条硬件页链接合并为 1 条「已私有化」说明；`current-status.md` 里 8 个 BLU/AG-1 段落（含铺铜面积、选型、整机尺寸等数字）正文统一改为私有化标记。 | 门禁 `wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` 全绿后 commit + push；本批不涉及 Lean 源码与数值脚本，未跑 `verify_all`。 |
 
+## [2026-12-15] 形式化 | PES defect 谱
+
+| 2026-12-15 | 形式化 | **新增 `PESDefectSpectrum.lean` + `theory-pes-defect-spectrum.md`** | leo：「继续推进」。把 R_ci 扫参候选接回 PES 中微子构造：定义 DefectSpectrum=DriveParams→ℝ、ZeroDefectSpectrum、FocusDefectCandidate；证明候选给出 SearchGoal 与 HalfAngleFocus，零 defect 谱杀死候选。边界：不声明真实谱或 bench 候选存在，不给 D(p) 实验函数。 | `lake build ProjectionPhysics.Explorations.PESDefectSpectrum` 成功，无 sorry/admit；门禁后 push。 |
+
 ## [2026-12-15] 形式化 | PES 焦点到中微子
 
 | 2026-12-15 | 形式化 | **新增 `PESFocusToNeutrino.lean` + `theory-pes-focus-to-neutrino.md`** | leo：「继续推基础假设，攻击基础假设后再推进下一步」。合并半角相位桥与隐环流桥，构造 focusFlowState 并证明其中性、费米型、neutrino-like，进而给出 halfAngleFocusOfFocusLoop。攻击 defect 幅值假设：在 n=3 证明无散度隐环流必为常值且 h0=c 唯一决定 h=constantCycle(c)，所以 defect 是唯一剩余幅值自由度；defect=0 时环流为零。 | `lake build ProjectionPhysics.Explorations.PESFocusToNeutrino` 成功，无 sorry/admit；门禁后 push。 |
