@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 820" width="1240" height="820">
+<rect width="1240" height="820" fill="#f6f8f7"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#102f3a">
+<text x="54" y="58" font-size="19" letter-spacing="3">HF2   /   PHASE INTERFACE                                      01    ·    MASK</text>
+<text x="52" y="117" font-size="42" font-weight="bold">Four electrodes, one metal level</text>
+<text x="54" y="157" font-size="21">Metal side up   /   Each plate 3.00 × 2.00 mm   /   Dimensions in µm</text>
+<rect x="52" y="200" width="780" height="520" rx="2" fill="#103747"/>
+<g transform="translate(572 460) scale(0.26 -0.26)" fill="#f7c667">
+<polygon points="-25,40 -25,160 -10,160 -10,740 -1680,740 -1680,650 -1880,650 -1880,850 -1680,850 -1680,760 10,760 10,160 25,160 25,40"/>
+<polygon points="-160,-25 -160,-10 -1260,-10 -1260,240 -1680,240 -1680,150 -1880,150 -1880,350 -1680,350 -1680,260 -1240,260 -1240,10 -160,10 -160,25 -40,25 -40,-25"/>
+<polygon points="-1880,-350 -1880,-150 -1680,-150 -1680,-240 -10,-240 -10,-160 -25,-160 -25,-40 25,-40 25,-160 10,-160 10,-260 -1680,-260 -1680,-350"/>
+<polygon points="-1880,-850 -1880,-650 -1680,-650 -1680,-740 590,-740 590,-10 160,-10 160,-25 40,-25 40,25 160,25 160,10 610,10 610,-760 -1680,-760 -1680,-850"/>
+</g>
+<text x="109" y="272" text-anchor="middle" font-size="20" font-weight="bold">N</text>
+<text x="109" y="402" text-anchor="middle" font-size="20" font-weight="bold">W</text>
+<text x="109" y="532" text-anchor="middle" font-size="20" font-weight="bold">S</text>
+<text x="109" y="662" text-anchor="middle" font-size="20" font-weight="bold">E</text>
+<circle cx="572" cy="460" r="64" fill="none" stroke="#91d5cd" stroke-dasharray="5 4" stroke-width="2"/>
+<path d="M 623 418 L 710 350 H 851" stroke="#73bcb7" stroke-width="2" fill="none"/>
+<g transform="translate(872 225)" font-size="20">
+<text font-size="16" letter-spacing="2" fill="#377973">CENTRAL APERTURE</text>
+<text y="52" font-size="38" font-weight="bold">80 µm</text>
+<text y="86">Opposing tips</text>
+<text y="160">50 × 120     fingers</text><text y="199">20               traces</text>
+<text y="238">200 × 200   pads</text><text y="277">500             pad pitch</text>
+<path d="M0 312 H310" stroke="#aac5c7"/>
+<text y="359" font-size="16" letter-spacing="2" fill="#377973">PADS   /   TOP TO BOTTOM</text>
+<text y="401">Lower    N   W   S   E</text><text y="441">Upper    N   E   S   W</text>
+<text y="479" font-size="16">Upper plate flipped about Y</text></g>
+<path d="M615 617 h130" stroke="#eaf5f5" stroke-width="4"/><text x="680" y="602" font-size="19" text-anchor="middle" fill="#eaf5f5">500 µm</text>
+<text x="52" y="776" font-size="19">1/0   Ti 10 nm + Au 150 nm</text><text x="463" y="776" font-size="19">90/0   Die outline only</text>
+<text x="1184" y="776" text-anchor="end" font-size="19" fill="#377973">TEST COUPON   /   REV A</text></g></svg>

@@ -164,3 +164,14 @@ hf1-art-tray-3mf,local,ProjectionPhysics,artifact,tray.3mf,hardware/hf1/mechanic
 hf1-art-tray-sculta,local,ProjectionPhysics,artifact,tray.sculta,hardware/hf1/mechanical/tray.sculta,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
 hf1-art-hf1s-preplace-gds,local,ProjectionPhysics,artifact,HF1S-preplace.gds,hardware/hf1/server/asic/HF1S-preplace.gds,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
 hf1-art-hf1s-wafer-plan-gds,local,ProjectionPhysics,artifact,HF1S-wafer-plan.gds,hardware/hf1/server/asic/HF1S-wafer-plan.gds,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf2-readme-md,local,ProjectionPhysics,artifact,README.md,hardware/hf2/README.md,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-sculta,local,ProjectionPhysics,artifact,HF2.sculta,hardware/hf2/process/HF2.sculta,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-glb,local,ProjectionPhysics,artifact,HF2.glb,hardware/hf2/process/HF2.glb,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-png,local,ProjectionPhysics,artifact,HF2.png,hardware/hf2/process/HF2.png,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-mask-gds,local,ProjectionPhysics,artifact,HF2-mask.gds,hardware/hf2/process/HF2-mask.gds,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-mask-svg,local,ProjectionPhysics,artifact,HF2-mask.svg,hardware/hf2/process/HF2-mask.svg,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-bin,local,ProjectionPhysics,artifact,hf2.bin,hardware/hf2/fpga/hf2.bin,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-results-txt,local,ProjectionPhysics,artifact,results.txt,hardware/hf2/verification/results.txt,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-process-md,local,ProjectionPhysics,artifact,PROCESS.md,hardware/hf2/process/PROCESS.md,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-stack-glb,local,ProjectionPhysics,artifact,HF2-stack.glb,hardware/hf2/process/HF2-stack.glb,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型
+hf2-hf2-stack-sculta,local,ProjectionPhysics,artifact,HF2-stack.sculta,hardware/hf2/process/HF2-stack.sculta,compiled,docs/wiki/current-status.md,HF2 相位驱动与独立测量原型

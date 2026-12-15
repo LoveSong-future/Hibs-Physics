@@ -1,0 +1,15 @@
+HF2: 93.75 kHz A and B outputs, one quadrature pair; assumed loads only
+* Ideal 3.3 V buffer, 1k series, 10p probe/fixture, 5f mutual.
+* A leads B by 32 ticks at 12 MHz. Pulses are centered at threshold.
+VA sa 0 PULSE(0 3.3 1u 2n 2n 5.331333333u 10.666666667u)
+VB sb 0 PULSE(0 3.3 3.666666667u 2n 2n 5.331333333u 10.666666667u)
+RA sa a 1k
+RB sb b 1k
+CA a 0 10p
+CB b 0 10p
+CAB a b 5f
+.tran 1n 22u
+.meas tran shift TRIG v(a) VAL=1.65 RISE=1 TARG v(b) VAL=1.65 RISE=1
+.meas tran rise_a TRIG v(a) VAL=0.33 RISE=1 TARG v(a) VAL=2.97 RISE=1
+.meas tran kick MAX v(b) FROM=0.95u TO=1.1u
+.end

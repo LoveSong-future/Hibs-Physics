@@ -1,0 +1,13 @@
+HF2 Rev A / 2026-12-15 / pre-hardware
+Icarus 13.0: 262144 (theta, reference, gain/base) cases, including null, floor and range.
+RTL and Yosys iCE40 primitive simulations: PASS SPI, reset, short/long frames,
+zero/negative/overflow counts, strict threshold, controls, stale tags, mute,
+quadrature, identical 2pi drives, phase leads 0/1/32/127 and rejected stale capture.
+Yosys 0.71, nextpnr-ice40 0.11.1, UP5K SG48 seed 42, IceStorm icepack.
+1072/5280 logic cells, 17 IO. Post-route estimate 15.91 MHz, target 12 MHz PASS.
+Only internal clock paths timed. No external I/O timing closure or board test.
+fpga/hf2.bin SHA256 3a238258dd7755b56e6672b14615dff539fee44a6c17595fcabb0c92987aba0e
+ngspice WASM: shift 2.66667 us, 10-90% rise 21.9781 ns, kick 0.605707 mV.
+KLayout 0.30.14: 4 pad/finger islands, 20 um width/space, 100 um edge checks PASS.
+Injected bridge and open both rejected. No foundry DRC, wafer or metrology.
+Sculta 0.4.7: both 52-part assemblies evaluated in strict mode.

@@ -1,0 +1,17 @@
+set_io clk 35
+set_io reset_n 10
+set_io drive_a[0] 4
+set_io drive_a[1] 2
+set_io drive_a[2] 47
+set_io drive_a[3] 45
+set_io drive_b[0] 3
+set_io drive_b[1] 48
+set_io drive_b[2] 46
+set_io drive_b[3] 44
+set_io cs_n 43
+set_io sck 38
+set_io mosi 34
+set_io miso 31
+set_io active 42
+set_io phase_pin 36
+set_io ref_pin 32
