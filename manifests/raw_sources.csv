@@ -122,3 +122,15 @@ upstream-fee9fd5-23,local,ProjectionPhysics,artifact,fig_two_cones_directional.p
 upstream-fee9fd5-24,local,ProjectionPhysics,artifact,projection-instant-cnot-speed-zh.pdf,paper4/projection-instant-cnot-speed-zh.pdf,new,,上游已跟踪产物补登记
 upstream-fee9fd5-25,local,ProjectionPhysics,artifact,projection-instant-cnot-speed.pdf,paper4/projection-instant-cnot-speed.pdf,new,,上游已跟踪产物补登记
 aether-6rounds-source,local,ProjectionPhysics,markdown,aether-6rounds.md,docs/adversarial/aether-6rounds.md,compiled,docs/wiki/theory-aether-medium.md,登记现有来源
+hf1-design-20261215,local,ProjectionPhysics,markdown,README.md,hardware/hf1/README.md,compiled,docs/wiki/current-status.md,HF1 独立新设计与试验边界
+hf1-pcb-20261215,local,ProjectionPhysics,artifact,pcb,hardware/hf1/pcb/,compiled,hardware/hf1/README.md,电路图和板图及光绘钻孔和物料
+hf1-mech-20261215,local,ProjectionPhysics,artifact,mechanical,hardware/hf1/mechanical/,compiled,hardware/hf1/README.md,Sculta 场景与塑件机架
+hf1-verification-20261215,local,ProjectionPhysics,artifact,verification,hardware/hf1/verification/,compiled,hardware/hf1/README.md,台架模型与检查记录
+hf1-fw-20261215,local,ProjectionPhysics,artifact,firmware,hardware/hf1/firmware/,compiled,hardware/hf1/README.md,固件与可烧录文件
+hf1-bom,local,ProjectionPhysics,artifact,BOM.csv,hardware/hf1/pcb/BOM.csv,compiled,hardware/hf1/README.md,双节点台架物料清单
+hf1-layout,local,ProjectionPhysics,artifact,layout.svg,hardware/hf1/pcb/layout.svg,compiled,hardware/hf1/README.md,双层板视图
+hf1-schematic,local,ProjectionPhysics,artifact,schematic.svg,hardware/hf1/pcb/schematic.svg,compiled,hardware/hf1/README.md,节点电路
+hf1-cad,local,ProjectionPhysics,artifact,hf1.png,hardware/hf1/mechanical/hf1.png,compiled,hardware/hf1/README.md,爆炸视图
+hf1-electrodes,local,ProjectionPhysics,artifact,field.csv,hardware/hf1/verification/field.csv,compiled,hardware/hf1/README.md,理想场间隙扫描
+hf1-wave,local,ProjectionPhysics,artifact,transient.csv,hardware/hf1/verification/transient.csv,compiled,hardware/hf1/README.md,ngspice 瞬态抽样
+hf1-plot,local,ProjectionPhysics,artifact,transient.svg,hardware/hf1/verification/transient.svg,compiled,hardware/hf1/README.md,差分接收仿真波形

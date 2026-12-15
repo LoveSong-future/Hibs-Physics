@@ -1,0 +1,18 @@
+Reference,Description,Specification,Footprint,Per_node,Pair_total,Notes
+U1,Microchip ATTINY85-20PU,3.3 V internal 8 MHz,PDIP-8 7.62 mm,1,2,Pre-program off board
+R1 R3 R4,Thick film,1 Mohm 1% 0.125 W,0805,3,6,Yageo RC0805FR-071ML or equivalent
+R2,Thick film,820 kohm 1% 0.125 W,0805,1,2,Yageo RC0805FR-07820KL or equivalent
+R5 R6,Thick film,330 ohm 1% 0.125 W,0805,2,4,Yageo RC0805FR-07330RL or equivalent
+R7,Thick film,10 kohm 1% 0.125 W,0805,1,2,Yageo RC0805FR-0710KL or equivalent
+C1,Decoupling,100 nF X7R 16 V 10%,0805,1,2,Nonpolar
+C2,Bulk,1 uF X7R 16 V 10%,0805,1,2,Nonpolar
+J1,Direct solder flying leads,26 AWG stranded insulated,6 x 2.54 mm PTH,1,2,No tall header; link pins 2-3 on TX only
+PCB,HF1 Rev A,FR-4 1.6 mm 35 um Cu both sides,72 x 56 mm,1,2,E1 E2 integral under mask
+PS,Isolated regulated supply,3.3 V current limit 30 mA,External,1,2,Independent floating sources
+H1-H4,PA66 screw with nut,M3 x 22 mm low head,Through tray and boards,,4,Measure actual thread engagement
+S1-S4,Nonconductive spacer,6.8 OD 3.5 ID 2 mm high,PA12,,4,Match thickness within 0.05 mm
+CASE,Tray and slip cover,PA12 SLS or PETG print,80 x 64 tray and 85 x 69 cover,,1,Two parts per pair
+RACK,Two-bay desktop frame,PA12 SLS or PETG print,100 x 80 x 88,,1,Second bay free
+OPTION A,Quartz material coupons,Left and right alpha quartz Z-cut polished uncoated,22 x 16 x 0.50 mm,,2,One of each handedness; one at a time; record optic axis
+OPTION B,Control coupon,Fused silica matching dimensions and finish,22 x 16 x 0.50 mm,,1,Noncrystalline comparator
+OPTION C,E1 carrier,PA12 single-piece coupon holder,2 mm high,,1,Replaces two spacers at y=-24; bench only

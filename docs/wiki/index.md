@@ -6,6 +6,7 @@
 - [SCHEMA.md](./SCHEMA.md)
 - [project-overview.md](./project-overview.md)
 - [current-status.md](./current-status.md)
+- [HF1 四格点计算核与电场通信台架](../../hardware/hf1/README.md) — 独立工程设计、验证范围和换能判据
 - [sources-and-data.md](./sources-and-data.md)
 - [github-and-raw-strategy.md](./github-and-raw-strategy.md)
 - [runtime-profile.md](./runtime-profile.md)

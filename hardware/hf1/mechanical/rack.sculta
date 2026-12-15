@@ -1,0 +1,8 @@
+units("mm")
+# A single open-front frame with side windows for the two harnesses.
+rack = box(100,80,88,z0=0) | bevel(vertical,2,3)
+ | cut(box(88,86,38),at=[(0,0,23),(0,0,65)])
+ | cut(box(72,86,96,z0=-2))
+ | cut(box(110,48,31),at=[(0,0,23),(0,0,65)])
+ | add(box(78,5,4),at=[(0,36,2),(0,36,44),(0,36,86)])
+ | mat("graphite",color=(0.14,0.23,0.29),roughness=0.42)

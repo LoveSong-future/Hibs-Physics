@@ -1,0 +1,9 @@
+units("mm")
+# Optional E1 carrier, replaces only the two spacers at y=-24.
+carrier = box(28,23,2,at=(0,-14,1))
+ | add(box(64,4,2,at=(0,-24,1)))
+ | add(cyl(3.4,2),at=[(-32,-24,1),(32,-24,1)])
+ | cut(cyl(1.75,4),at=[(-32,-24,1),(32,-24,1)])
+ | cut(box(19,13,4,at=(0,-14,1)))
+ | cut(box(22.4,16.4,2,at=(0,-14,1.75)))
+ | mat("nylon",color=(0.78,0.82,0.85))

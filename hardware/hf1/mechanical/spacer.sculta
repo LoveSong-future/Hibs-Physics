@@ -1,0 +1,2 @@
+units("mm")
+spacer = pipe(3.4,1.75,2,z0=0) | mat("nylon",color=(0.91,0.61,0.2))

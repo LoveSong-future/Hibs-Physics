@@ -1,0 +1,42 @@
+HF1 Rev A | 2026-12-15 | upstream fee9fd586b037d93c0144a3bde11134c5a08bcc2
+
+Lean 4.36.0, unchanged SpiralLattice subpackage
+  Build completed successfully (20 jobs). Audit.lean exited 0.
+  Scope excludes the root Mathlib project and unrelated paper regressions.
+
+Icarus Verilog 13 / host C / AVR GCC 7.3
+  plaquette and firmware each checked 24,576 valid vertex queries.
+  All 24 permutations, 16 circulations, 4 starts, 4 lengths, 4 probes.
+  Random vertex potential shifts cancel modulo 256. Regional charge sum zero.
+  Two RTL nodes and synthesized nodes each delivered 256 good frames,
+  skipped 1 disconnected frame, recovered. Ideal digital edges only.
+  Single-site reference RTL and netlist each passed 131,072 combinations.
+  Independent probe passed offset, injection, signed limits, order and drop.
+  Host decoder passed 65,536 words x 3 tick scales (0.85,1,1.15 rounded),
+  rejected 24 individual one-bit errors of FF20 + CRC, timeout and bad interval.
+  ATtiny85 executable 638 bytes text. No MCU flash or board test performed.
+
+Yosys 0.71 / synth -flatten -noabc / check -assert
+  Expanded combinational model 952 cells, reduced 306 cells.
+  Equivalence SAT PASS, all legal descriptors and all edge phase words.
+  Node 933 entries including one scopeinfo. Probe 357 cells.
+  No technology library, timing closure, PPA or ASIC tape-out.
+
+Gerbonara 1.6.3 and Shapely 2.2
+  Parsed KiCad file: 17 footprints (including 4 holes), 60 segments, 7 vias.
+  Reloaded 7 Gerbers and 2 Excellon files. 21 plated, 4 unplated holes.
+  Polygon union per copper layer joined through plated hole centres.
+  10 independent connected networks matching pads, no orphan copper islands.
+  Minimum distinct-island gaps F/B 0.399 / 0.621 mm; silk / mask overlap 0.
+  No native KiCad DRC, factory CAM sign-off or solder inspection.
+
+Sculta 0.4.7 strict, millimetres
+  Tray, lid, rack, spacer and optional sample holder: WT ok, NM=0, B=0.
+  Board to board 2.0000; lid to top IC 7.8000; base to bottom IC 6.0000.
+  Lid seats in contact on tray. Nominal models, no harness or screw collision study.
+
+ngspice 46 WASM / nominal differential lumped transient
+  25,026 points, 27 C, 50 ns edges. First positive peak 411.275 mV.
+  First interval above +30 mV approx. 11.361 us. Comparator not included.
+  field.csv is a separate analytical sweep. transient.csv is subsampled SPICE.
+  No raw measured data. No hidden-phase signal was injected into the link.
