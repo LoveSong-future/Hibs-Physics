@@ -12,6 +12,7 @@ supersedes:
   - theory-band-structure.md §3 的「多带不是高维 / 维度 = min(带数, d+1)」
   - theory-aether-band.md §11 的「相位速度无界不能读成更快」（降为波形层附注）
 source: docs/adversarial/aether-6rounds.md
+source_hash: c1eea7e3683092cb
 ---
 
 # 介质层（以太）：六轮攻防后的当前共识

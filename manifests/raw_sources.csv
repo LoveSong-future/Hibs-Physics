@@ -98,3 +98,27 @@ session-20261214-blu-pcb-src,local,ProjectionPhysics,artifact,src,artifacts/blu_
 session-20261214-blu-pcb-checklist,local,ProjectionPhysics,artifact,checklist.md,artifacts/blu_v0_pcb/inspection/checklist.md,compiled,docs/wiki/design-blu-v0-pcb.md,在线查看器目检清单 + tracespace 截图索引 + 下单前人工确认项
 session-20261214-blu-pcb-tracespace,local,ProjectionPhysics,artifact,inspection,artifacts/blu_v0_pcb/inspection/,compiled,docs/wiki/design-blu-v0-pcb.md,tracespace view 在线查看器截图 4 张（overview top/bottom, top/bottom copper）
 session-20261214-blu-pcb-verify-gerber,local,ProjectionPhysics,artifact,verify_gerber.py,artifacts/blu_v0_pcb/src/verify_gerber.py,compiled,docs/wiki/design-blu-v0-pcb.md,Gerber/钻孔回读自检脚本（9 文件解析/范围/数量核对，PASS）
+upstream-fee9fd5-3,local,ProjectionPhysics,artifact,fig_compare.png,artifacts/sinkmuopt/fig_compare.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-4,local,ProjectionPhysics,artifact,fig_antiphase_global.png,paper/figures/fig_antiphase_global.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-5,local,ProjectionPhysics,artifact,fig_charge_helix.png,paper/figures/fig_charge_helix.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-6,local,ProjectionPhysics,artifact,fig_photon_models.png,paper/figures/fig_photon_models.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-7,local,ProjectionPhysics,artifact,fig_photon_turns.png,paper/figures/fig_photon_turns.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-8,local,ProjectionPhysics,artifact,fig_tilted_lightcone.png,paper/figures/fig_tilted_lightcone.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-9,local,ProjectionPhysics,artifact,fig_triple_rank.png,paper/figures/fig_triple_rank.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-10,local,ProjectionPhysics,artifact,fig_antiphase_global.png,paper/figures_en/fig_antiphase_global.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-11,local,ProjectionPhysics,artifact,fig_charge_helix.png,paper/figures_en/fig_charge_helix.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-12,local,ProjectionPhysics,artifact,fig_photon_models.png,paper/figures_en/fig_photon_models.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-13,local,ProjectionPhysics,artifact,fig_photon_turns.png,paper/figures_en/fig_photon_turns.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-14,local,ProjectionPhysics,artifact,fig_tilted_lightcone.png,paper/figures_en/fig_tilted_lightcone.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-15,local,ProjectionPhysics,artifact,fig_triple_rank.png,paper/figures_en/fig_triple_rank.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-16,local,ProjectionPhysics,artifact,projection-sink-photon-zh.pdf,paper2/projection-sink-photon-zh.pdf,new,,上游已跟踪产物补登记
+upstream-fee9fd5-17,local,ProjectionPhysics,artifact,projection-sink-photon.pdf,paper2/projection-sink-photon.pdf,new,,上游已跟踪产物补登记
+upstream-fee9fd5-18,local,ProjectionPhysics,artifact,projection-yangmills-gap-zh.pdf,paper3/projection-yangmills-gap-zh.pdf,new,,上游已跟踪产物补登记
+upstream-fee9fd5-19,local,ProjectionPhysics,artifact,projection-yangmills-gap.pdf,paper3/projection-yangmills-gap.pdf,new,,上游已跟踪产物补登记
+upstream-fee9fd5-20,local,ProjectionPhysics,artifact,fig_capacity_dim.png,paper4/fig_capacity_dim.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-21,local,ProjectionPhysics,artifact,fig_comm_vs_sqrtQ.png,paper4/fig_comm_vs_sqrtQ.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-22,local,ProjectionPhysics,artifact,fig_phase_group_speed.png,paper4/fig_phase_group_speed.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-23,local,ProjectionPhysics,artifact,fig_two_cones_directional.png,paper4/fig_two_cones_directional.png,new,,上游已跟踪产物补登记
+upstream-fee9fd5-24,local,ProjectionPhysics,artifact,projection-instant-cnot-speed-zh.pdf,paper4/projection-instant-cnot-speed-zh.pdf,new,,上游已跟踪产物补登记
+upstream-fee9fd5-25,local,ProjectionPhysics,artifact,projection-instant-cnot-speed.pdf,paper4/projection-instant-cnot-speed.pdf,new,,上游已跟踪产物补登记
+aether-6rounds-source,local,ProjectionPhysics,markdown,aether-6rounds.md,docs/adversarial/aether-6rounds.md,compiled,docs/wiki/theory-aether-medium.md,登记现有来源

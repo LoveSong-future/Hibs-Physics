@@ -12,6 +12,10 @@ status: current
 
 # 当前状态
 
+## 2026-12-15 仓库检查
+
+修复两处指向缺失页的索引，登记已跟踪的 23 份图件与论文，补录介质层原文摘要哈希。未变更物理结论。
+
 ## ★ 2026-12-15 session：PES 维度锁定
 
 - 新增 `ProjectionPhysics/Explorations/PESDimensionLock.lean`：转向构造性基础推进。

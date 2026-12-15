@@ -590,3 +590,7 @@ m base}\)；AttackPoint 要求非零 defect、μ 响应、Pass3σ 三项同时�
 ## [2026-12-15] 形式化 | R_ci 3σ 判决线
 
 | 2026-12-15 | 形式化 | **新增 `RciDecisionRule.lean` + `theory-rci-decision-rule.md`** | leo：「继续」后把 θ→μ bench 推进到 3σ 判决线。证明 R_ci=μ/(1−μ)，Pass3σ 等价于 μ>3σ/(1+3σ)，分辨率 δ 的 μ 下限 μ_min=δ/(1+δ)，且 R_ci(μ_min)=δ。边界：不给 σ/δ 数值，不证明实验信号或 θ→μ 真实成立。 | `lake build ProjectionPhysics.Explorations.RciDecisionRule` 成功，无 sorry/admit；门禁后 push。 |
+
+## [2026-12-15] 维护 | 公开分支的 wiki 与来源检查
+
+基于 fee9fd5。PPS 链接改指已有 Lean 模块，聚变工作台标明缺页，补登记 23 个既有文件及介质层来源哈希。
