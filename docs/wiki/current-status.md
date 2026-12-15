@@ -12,6 +12,25 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：从 R_ci 反解 defect→μ 耦合
+
+- 新增 `ProjectionPhysics/Explorations/PESRciCouplingMeasure.lean`：把线性 defect→μ 模型推进到实验可反解层。
+- 定义 `muOfRci` 与 `inferredCoupling`：
+  \[
+  \mu_{\rm of\,R}(R)=\frac{R}{1+R}
+  \]
+  \[
+  c_{\rm inferred}=\frac{\mu_{\rm of\,R}(R_{\rm at})-\mu_{\rm of\,R}(R_{\rm base})}{D(p)}
+  \]
+- 证明：
+  - \(\mu_{\rm of\,R}(R_{ci}(\mu))=\mu\)；
+  - \(R_{ci}(\mu_{\rm of\,R}(R))=R\)；
+  - 线性模型下 \(c_{\rm inferred}=c\)；
+  - \(\Delta R_{ci}=cD(p)/((1-\mu_{\rm base})(1-\mu(p)))\)；
+  - \(cD>0\Rightarrow R_{ci}\) 上升，\(cD<0\Rightarrow R_{ci}\) 下降。
+- 边界：不声明真实实验已测出 coupling；只给反解公式和判死条件。
+- 编译成功，无 sorry/admit；新增 `theory-pes-rci-coupling-measure.md` 并补 index/log。
+
 ## ★ 2026-12-15 session：线性 defect→μ 最小模型
 
 - 新增 `ProjectionPhysics/Explorations/PESLinearDefectMu.lean`：把缺陷到 μ 的假设推进为最小可标定模型。
