@@ -1,0 +1,9 @@
+Build a 32 × 24 mm, two-layer HF1 node with ATtiny85-20SU (8S2, 1.27 mm), 3.3 V and a four-site loop.
+Compute charge from oriented path endpoints, energy from integer flux and phase from the closed loop.
+Keep J1.1–6 as 3V3, ROLE, GND, DATA, GND, CLK. Preserve the comparator bias and CRC-8 protocol.
+Align two masked 10 × 9 mm rear electrodes across a 0.5 mm air gap. Keep both boards electrically isolated.
+Verify all 24 site permutations, compare the ten PCB nets with the schematic, run DRC and inspect Gerbers.
+Report assumed parasitics and measured results separately. Treat hidden-phase transduction as unverified.
+
+中文提示词
+请以 HF1 的四格点有向回路为计算模型，绘制 32 × 24 mm、1.0 mm 厚双层手持设备子板。电荷取开放路径两端的有符号差，电能取四条边通量平方和，隐相位取闭环和。改变存储地址不改变读数。采用 3.3 V 的 ATtiny85-20SU 宽体 8S2、0603 阻容。U1 的 5、6 脚分别接 AIN0、AIN1，按图保留偏置与 330 Ω 串阻。J1 自上而下为 3V3、ROLE、GND、DATA、GND、CLK。背面两片 10 × 9 mm 铜电极禁止开窗，翻板后同名电极正对，设计空气隙 0.50 mm。输出原理图、网表、PCB、光绘钻孔和材料表。验证全部 24 种格点重标记、10 个网络和接收端偏置，核对层别与孔位。区分数字模型、电容链路和实物测量，保留隐相位换能实验的零假设。

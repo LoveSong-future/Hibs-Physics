@@ -137,3 +137,30 @@ hf1-cad,local,ProjectionPhysics,artifact,hf1.png,hardware/hf1/mechanical/hf1.png
 hf1-electrodes,local,ProjectionPhysics,artifact,field.csv,hardware/hf1/verification/field.csv,compiled,hardware/hf1/README.md,理想场间隙扫描
 hf1-wave,local,ProjectionPhysics,artifact,transient.csv,hardware/hf1/verification/transient.csv,compiled,hardware/hf1/README.md,ngspice 瞬态抽样
 hf1-plot,local,ProjectionPhysics,artifact,transient.svg,hardware/hf1/verification/transient.svg,compiled,hardware/hf1/README.md,差分接收仿真波形
+hf1p-20261215,local,ProjectionPhysics,artifact,pocket,hardware/hf1/pocket/,compiled,docs/wiki/current-status.md,小型板电路提示词与 KiCad 版图和检查
+hf1p-sch,local,ProjectionPhysics,artifact,HF1P-circuit.svg,hardware/hf1/pocket/HF1P-circuit.svg,compiled,hardware/hf1/pocket/README.md,带提示词的电路图
+hf1p-map,local,ProjectionPhysics,artifact,HF1P-copper.svg,hardware/hf1/pocket/HF1P-copper.svg,compiled,hardware/hf1/pocket/README.md,小型设备双面走线
+hf1p-parts,local,ProjectionPhysics,artifact,HF1P-BOM.csv,hardware/hf1/pocket/HF1P-BOM.csv,compiled,hardware/hf1/pocket/README.md,小型板材料
+hf1-preview-hf1p-circuit,local,ProjectionPhysics,artifact,HF1P-circuit.png,hardware/hf1/gallery/HF1P-circuit.png,compiled,hardware/hf1/gallery/README.md,HF1 工程预览图
+hf1-preview-hf1p-copper,local,ProjectionPhysics,artifact,HF1P-copper.png,hardware/hf1/gallery/HF1P-copper.png,compiled,hardware/hf1/gallery/README.md,HF1 工程预览图
+hf1-preview-layout,local,ProjectionPhysics,artifact,layout.png,hardware/hf1/gallery/layout.png,compiled,hardware/hf1/gallery/README.md,HF1 工程预览图
+hf1-preview-schematic,local,ProjectionPhysics,artifact,schematic.png,hardware/hf1/gallery/schematic.png,compiled,hardware/hf1/gallery/README.md,HF1 工程预览图
+hf1-preview-server-preview,local,ProjectionPhysics,artifact,server-preview.png,hardware/hf1/gallery/server-preview.png,compiled,hardware/hf1/gallery/README.md,HF1 工程预览图
+hf1-preview-view,local,ProjectionPhysics,artifact,view.png,hardware/hf1/gallery/view.png,compiled,hardware/hf1/gallery/README.md,HF1 工程预览图
+hf1-preview-wave,local,ProjectionPhysics,artifact,wave.png,hardware/hf1/gallery/wave.png,compiled,hardware/hf1/gallery/README.md,HF1 工程预览图
+hf1-art-assembly-glb,local,ProjectionPhysics,artifact,assembly.glb,hardware/hf1/mechanical/assembly.glb,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-assembly-sculta,local,ProjectionPhysics,artifact,assembly.sculta,hardware/hf1/mechanical/assembly.sculta,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-carrier-3mf,local,ProjectionPhysics,artifact,carrier.3mf,hardware/hf1/mechanical/carrier.3mf,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-carrier-sculta,local,ProjectionPhysics,artifact,carrier.sculta,hardware/hf1/mechanical/carrier.sculta,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-cover-3mf,local,ProjectionPhysics,artifact,cover.3mf,hardware/hf1/mechanical/cover.3mf,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-cover-sculta,local,ProjectionPhysics,artifact,cover.sculta,hardware/hf1/mechanical/cover.sculta,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-hf1-glb,local,ProjectionPhysics,artifact,hf1.glb,hardware/hf1/mechanical/hf1.glb,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-hf1-sculta,local,ProjectionPhysics,artifact,hf1.sculta,hardware/hf1/mechanical/hf1.sculta,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-rack-3mf,local,ProjectionPhysics,artifact,rack.3mf,hardware/hf1/mechanical/rack.3mf,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-rack-sculta,local,ProjectionPhysics,artifact,rack.sculta,hardware/hf1/mechanical/rack.sculta,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-spacer-3mf,local,ProjectionPhysics,artifact,spacer.3mf,hardware/hf1/mechanical/spacer.3mf,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-spacer-sculta,local,ProjectionPhysics,artifact,spacer.sculta,hardware/hf1/mechanical/spacer.sculta,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-tray-3mf,local,ProjectionPhysics,artifact,tray.3mf,hardware/hf1/mechanical/tray.3mf,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-tray-sculta,local,ProjectionPhysics,artifact,tray.sculta,hardware/hf1/mechanical/tray.sculta,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-hf1s-preplace-gds,local,ProjectionPhysics,artifact,HF1S-preplace.gds,hardware/hf1/server/asic/HF1S-preplace.gds,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件
+hf1-art-hf1s-wafer-plan-gds,local,ProjectionPhysics,artifact,HF1S-wafer-plan.gds,hardware/hf1/server/asic/HF1S-wafer-plan.gds,compiled,hardware/hf1/gallery/README.md,HF1 机械或版图文件

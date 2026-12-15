@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## 2026-12-15 HF1 图纸与机械文件归档
+
+合并 HF1P 和 HF1S 的工程资料，补齐七张 PNG。[图纸与机械索引](../../hardware/hf1/gallery/README.md) 收录原图、两种三维场景、零件和 GDS 的逐文件校验值。
+
+## 2026-12-15 HF1P 小型板与布线复核
+
+[HF1P](../../hardware/hf1/pocket/README.md) 复用 HF1 的十个网络和格点模型。原板和 32 × 24 mm 板均通过 KiCad 10.0.8 DRC 及光绘连通性回读。未进行实物测试。
+
 ## 2026-12-15 HF1 四格点计算与电场台架
 
 新增独立的 [HF1 设计](../../hardware/hf1/README.md)。以 SpiralLattice P1–P4 为依据，区分格点关系运算、普通电容通信和待验证的相对隐相位耦合。四点环的受限通量族通过 RTL、固件和 SAT 对照。已导出双板及 Sculta 机架设计，尚未完成物理换能、实测或流片。

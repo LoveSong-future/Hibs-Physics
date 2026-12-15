@@ -1,0 +1,20 @@
+HF1P isolated complementary electrode pair / nominal / no hidden coupling
+* Differential symmetry approximated with fixed supply references.
+VDD v 0 DC 3.3
+VP p 0 PULSE(0 3.3 10u 50n 50n 60u 200u)
+VN n 0 PULSE(3.3 0 10u 50n 50n 60u 200u)
+R5T p ep 330
+R6T n en 330
+CPE ep rp 1.59375p
+CNE en rn 1.59375p
+R5R rp ap 330
+R6R rn an 330
+R1 v ap 1meg
+R2 ap 0 820k
+R3 v an 1meg
+R4 an 0 1meg
+CP ap 0 20p
+CN an 0 20p
+.tran 10n 250u
+.print tran v(ap) v(an)
+.end

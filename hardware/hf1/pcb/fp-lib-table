@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "HF1")(type "KiCad")(uri "${KIPRJMOD}/HF1.pretty")(options "")(descr "HF1 board-local lands"))
+)
