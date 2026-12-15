@@ -1,0 +1,14 @@
+HF1S | 2026-12-15 | HF1 base 967c70bf34a4dd63744b97660c456019663c4496
+Icarus Verilog 13.0. Common test with a separate edge-by-edge reference.
+  RTL:    PASS batches=349 active=3243 stalled=115 reset OK
+  Mapped: PASS batches=349 active=3243 stalled=115 reset OK
+  First 64 cycles continuously accept 16 enabled lanes. Test is not a benchmark.
+
+Yosys 0.71 / sky130_fd_sc_hd TT 025C 1v80 / explicit mapping
+  check -assert: 0 reported problems
+  and2_1 1730, dfxtp_1 465, inv_1 114, mux2_1 2130, or2_1 913, xor2_1 1840
+  total 7192. Liberty area 66372.4064 um^2, sequential area 9308.928 um^2.
+KLayout 0.30.14
+  Pre-placement GDS round trip: 16 x 449 + 8 cells. LEF sites do not overlap.
+  Wafer plan: 256 whole fields x 100 abstract sites. No yield estimate.
+  No routing, STA, power integrity, foundry DRC, LVS, tape-out or silicon tests.

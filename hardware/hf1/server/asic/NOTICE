@@ -1,0 +1,5 @@
+HF1S-preplace.gds includes six cell geometries from sky130_fd_sc_hd.gds.
+Copyright 2020 The SkyWater PDK Authors. Apache License 2.0 (LICENSE-SKY130).
+Source: https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/bc59811f9891c015e7e1e06a56385e7c12da950d/flow/platforms/sky130hd
+The cell subset was placed into a new hierarchy. Planning boundaries are added
+on 200/0 and 201/0. These are not foundry layers. No inter-cell wiring is present.

@@ -1,0 +1,10 @@
+read_liberty -lib -ignore_miss_func build/hd.lib
+read_verilog -sv ../rtl/plaquette.sv rtl/hf1s.sv
+synth -top hf1s -flatten -noabc
+dffunmap
+techmap -map asic/map.v
+clean -purge
+check -assert
+stat -liberty build/hd.lib
+write_verilog -noattr -noexpr -nodec build/hf1s_mapped.v
+write_json build/hf1s.json
