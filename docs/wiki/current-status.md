@@ -1,7 +1,7 @@
 ---
 title: Hibs-Physics 当前状态
 source: session
-last_confirmed: 2026-12-14
+last_confirmed: 2026-12-15
 audience: self
 stage: draft
 schema_version: 2
@@ -11,6 +11,14 @@ status: current
 ---
 
 # 当前状态
+
+## ★ 2026-12-15 session：BLU 硬件开发数据私有化
+
+- leo：「这些内容是私有数据，不能 push」→ 范围为 **BLU 相关硬件开发数据**；已泄露部分不追溯改写历史，只覆盖远端 HEAD。
+- 取消跟踪（`git rm --cached`，文件本地保留）：`artifacts/blu_v0_pcb/`（38 个）、`docs/hardware/basic-lift-cell/`（9 个）、`artifacts/antigravity_device/`（3 个），以及 3 个 wiki 硬件设计页。
+- 3 个 wiki 页（`design-blu-v0-pcb.md` / `design-basic-lift-cell.md` / `design-antigravity-device-model.md`）移出 `docs/wiki/` 到本地 `private/blu-hardware/`；`.gitignore` 新增 `private/`。
+- `index.md` 4 条硬件页链接合并为一条「已私有化」说明；`current-status.md` 中 8 个 BLU/AG-1 段落正文改为私有化标记，不再保留硬件设计数字。
+- 本批不新增硬件内容；后续 BLU 工作在生产侧本地进行，仓库只保留「资料已私有化」这一事实。
 
 ## ★ 2026-12-15 session：θ→μ 换能测试接口
 
@@ -56,58 +64,22 @@ status: current
 - 明确边界：未证明意识能量、零点能提取、P=NP、真实中微子来源或任何数值；只给可逐项形式化与判死的路线。
 
 ## ★ 2026-12-14 session：AG-1 装置三维整机模型
-
-- 新增 `docs/wiki/design-antigravity-device-model.md` + `artifacts/antigravity_device/`：
-  用 sculta 0.4.6（`npx -y sculta-3d`）把三层同心架构与轴向分离判据落成 **49 零件 / 9 group** 的可渲染几何。
-- 全部零件 watertight、非流形边 0、亏格 28、体积 0.5470 m³；环心 \(z=\pm0.546163\) m 逐位对应 \(d^*=1.092326\) m。
-- 产物：`.glb` ×2、1600 px 等轴测 X 光壳渲染、四视图、1200×900 三视图 SVG 蓝图、核心分册渲染与蓝图。
-- **★ 建模逼出的口径分歧**：轴向 1.452 m 与 wiki 一致；径向 **1.514 m ≠ wiki 1.460 m**，多出的 0.054 m 全部是场/环包络之外的硬件栈（诊断口法兰 \(r=0.757\)、RMF 线圈 \(r=0.745\)）。不改 wiki 数值，只在页面登记「场包络 vs 整机外形」两种口径。
-- **诚实边界**：零新物理预言；μ 主动产生是空白输入端；`null_disc` 只是 \(z=0\) 一刀示意（真实零场面跨 \(z\in[-1.202,+1.600]\) m 且不对称）；TM2b / FC11 / FC5 三条红线未解决；材料/匝数/电流/频率未定；未做应力校核。
-- 40+ 条 `PART_INTERSECTION` 全是装配级穿壁，导出统一用 `--no-strict`。
+- BLU 硬件开发资料已私有化（2026-12-15）：该批内容（产物夹、Gerber/BOM/3D 与硬件设计细节）已从仓库取消跟踪，仅本地保留；wiki 不再登记硬件设计与制造细节。
 
 ## ★ 2026-12-09 session：场覆盖承载重构
-
-- 新增 `docs/hardware/basic-lift-cell/08-field-coverage-support-redesign.md`：修正此前按 \(F_{\rm cell}\) 机械推力估算承载的逻辑。
-- 新原则：反引力不是底部托举，而是让载荷+设备整体进入低梯度场覆盖体积：
-  \[
-  A_{\rm load+device}\subseteq A_{\rm field},\qquad a_{\rm res}=|\nabla\Phi_{\rm res}|\le a_{\rm tol}
-  \]
-- 静态承载不按载荷 kg 线性消耗推力；质量主要进入动态、结构、热和失效落地。
-- 新指标：覆盖系数 \(C_{\rm cov}\)、覆盖效率 \(\eta_{\rm cov}\)、体积承载密度 \(\rho_{\rm support}\)、残余加速度 \(a_{\rm res}\)。
-- 结构路线：底部阵列效率最低；优先双环覆盖、门架半环、全壳场舱。旧 \(05\)-array-layout 的 \(F_{\rm cell}\) 公式降为保守机械类比，不再作为第一原理上限。
-- 本批完成后 push。
+- BLU 硬件开发资料已私有化（2026-12-15）：该批内容（产物夹、Gerber/BOM/3D 与硬件设计细节）已从仓库取消跟踪，仅本地保留；wiki 不再登记硬件设计与制造细节。
 
 ## ★ 2026-12-09 session：原型 v0 设计细节与公式
-
-- 新增 `docs/hardware/basic-lift-cell/07-prototype-v0.md`：定义 v0 为单 BLU bench 验证单元，不做悬浮/载人。
-- 给出双线圈串联反绕结构、\(\Gamma_1+\Gamma_2=0\)、\(L_{\rm eq}=L_1+L_2-2M\)、H 桥 \(V_{AB}\approx(2D-1)V_{\rm BUS}\)、RL 电流方程、纹波公式、电流采样、热模型、PI 电流环、\(R_{ci}\) 诊断接口。
-- 给出元件选择约束、PCB 布局原则、V0.0–V0.7 验收流程与边界。
-- 保持未标定纪律：不填匝数、线径、峰值电流、PWM 频率、实测升力/功率默认值。
-- 本批与上一批 `06-control-autonomy-optimization.md` 一起完成后 push。
+- BLU 硬件开发资料已私有化（2026-12-15）：该批内容（产物夹、Gerber/BOM/3D 与硬件设计细节）已从仓库取消跟踪，仅本地保留；wiki 不再登记硬件设计与制造细节。
 
 ## ★ 2026-12-09 session：BLU 控制自主性与优化文档
-
-- 新增 `docs/hardware/basic-lift-cell/06-control-autonomy-optimization.md`：写清是否需要芯片、能否自主、BLU 可优化方向。
-- 结论：BLU 需要板载控制芯片，但不需要 AI 芯片或外部电脑；自主性来自闭环控制与安全状态机，不是纯被动工作。
-- 给出 L0–L5 自主性分级；L3 自主受控降落是载人前置条件。
-- 优化优先级：\(F_{\rm cell}/P_{\rm cell}\)、\(\eta_{\rm arr}\)、热稳定性与失效安全；优化时保持 \(R_1=R_2\)、\(\Gamma_1+\Gamma_2=0\) 不变量。
-- 只更新硬件文档夹与 wiki 入口，不改 Lean。本批完成后 push。
+- BLU 硬件开发资料已私有化（2026-12-15）：该批内容（产物夹、Gerber/BOM/3D 与硬件设计细节）已从仓库取消跟踪，仅本地保留；wiki 不再登记硬件设计与制造细节。
 
 ## ★ 2026-12-09 session：BLU 硬件文档夹与示意图
-
-- 新增 `docs/hardware/basic-lift-cell/`：存放基础升力单元硬件设计文档。
-- 包含五个文件：总框图、基础电路原理图、元件清单、失效安全状态机、平台/滑板/壳体阵列布局。
-- 示意图采用 Mermaid 与 ASCII；电路给 bench v0 单 H 桥串联反绕双线圈、载人 v1 双 H 桥独立驱动两种拓扑。
-- 严格不填未标定的尺寸、匝数、峰值电流、频率、升力与功率，只保留仓库已有的 5–12 V H 桥 + MCU/PWM + 电流/频率/加速度读出口径。
-- 本批完成后 push。
+- BLU 硬件开发资料已私有化（2026-12-15）：该批内容（产物夹、Gerber/BOM/3D 与硬件设计细节）已从仓库取消跟踪，仅本地保留；wiki 不再登记硬件设计与制造细节。
 
 ## ★ 2026-12-08 session：基础升力单元 BLU 设计
-
-- 新增 `docs/wiki/design-basic-lift-cell.md`：把“平台/滑板/壳体”统一成同一种基础升力单元 BLU 的三种封装。
-- BLU 五层架构：同半径反向双线圈场源、H 桥/PWM 驱动、电流/温度/IMU/高度读出、MCU 控制状态机、承载机械层。
-- 运动控制：同相升降、阵列差动给俯仰/横滚、前后势梯度给前进/刹车、左右差动与四象限相位给转弯。
-- 安全设计：主电池、控制电源、降落储能、机械缓冲四层；主电失效时进入受控降落；B0–B7 门未过前不允许载人。
-- 明确边界：不填 BLU 尺寸/匝数/实测升力/功率默认值；这些必须由 bench 和系留实验测量。
+- BLU 硬件开发资料已私有化（2026-12-15）：该批内容（产物夹、Gerber/BOM/3D 与硬件设计细节）已从仓库取消跟踪，仅本地保留；wiki 不再登记硬件设计与制造细节。
 
 ## ★ 2026-12-06 session：中微子应用分层落地图景
 
@@ -2993,18 +2965,8 @@ leo 方向：「不是从四种力开始，而是从空间流动开始，从构�
 - **本地**：`~/Downloads/physics` 工作区干净，分支 `master` 跟踪 `origin/master`。
 
 ## BLU v0 bench 驱动板 PCB 工程包（2026-12-14）
-
-- **新增** `docs/wiki/design-blu-v0-pcb.md` + `artifacts/blu_v0_pcb/`（`src/` 7 个脚本、`gerber/` 9 个文件、`assembly/` bom.csv/xlsx + cpl.csv、`fab_notes.md`、`3d/` sculta+glb+png+svg、`dist/blu_v0_pcb_fab.zip`）。
-- 规模：108 元件 / 285 焊盘 / 61 网络；板 120×90 mm 2 层 1.6 mm FR-4 1 oz（本模型自选）。
-- 自检：`check.py` 0 ERROR / 1 WARN；`router.py`（STEP=0.125, CLEAR=0.15）失败 0、**61/61 单连通**、走线 2092 段、过孔 204、拆线 4 次、幽灵铜审计剔除 2 段。
-- 修复：贴片阻容焊盘间距 0、D2PAK 焊盘重叠、QFP48 角距 0.141、过孔盘压异网铜、空记录覆盖 bug、幽灵铜重合段。
-- 3D：`src/model3d.py` 生成 sculta 整机 2682 零件（基板 watertight / 非流形 0 / 亏格 4）+ 核心分册 + 渲染/蓝图。
-- 未定项保持：匝数 / 电流 / 频率 / 线径 / R_coil / MPN / 真实芯片引脚（自定义占位）；无铺铜；未改 Lean。
+- BLU 硬件开发资料已私有化（2026-12-15）：该批内容（产物夹、Gerber/BOM/3D 与硬件设计细节）已从仓库取消跟踪，仅本地保留；wiki 不再登记硬件设计与制造细节。
 
 ## BLU v0 PCB v0.1 增量（2026-12-14）
+- BLU 硬件开发资料已私有化（2026-12-15）：该批内容（产物夹、Gerber/BOM/3D 与硬件设计细节）已从仓库取消跟踪，仅本地保留；wiki 不再登记硬件设计与制造细节。
 
-- 真实引脚参考选型：IR2104S / INA181A3 / TLV1701 / STM32F103C8T6 / AMS1117-3.3，netmap 重写 + MPN 填入 BOM。
-- 底层 GND 铺铜 7303.6 mm²（983 矩形，浮铜丢弃 508.8 mm²）+ PGND 散热岛 783.0 mm²（24 过孔）。
-- 重布线：61/61 单连通、失败 0、走线 2248 / 过孔 230 / 拆线 3 次；DRC 0 ERROR/1 WARN。
-- Gerber 重出（B_Cu 2413 图元 / PTH 265 孔）；`verify_gerber.py` 回读 PASS；tracespace 在线目检截图 4 张 + 清单。
-- 3D 重渲染：3914 零件（新增 pour 组）。

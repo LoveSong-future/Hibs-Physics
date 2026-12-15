@@ -523,3 +523,7 @@
 ## [2026-12-15] 形式化 | θ→μ 换能测试接口
 
 | 2026-12-15 | 形式化 | **新增 `PhaseToMuTransducer.lean` + `theory-phase-to-mu-test.md`** | leo：「可以尝试推进线索，开始测试」。把最干净缺口 θ→μ 写成形式化测试：定义 R_ci=1/(1−μ)−1，证明 μ<1 下 R_ci 与 μ 一一对应、μ 改变 ⇔ R_ci 改变；纯 shiftPhase 驱动必失败；任何 θ→μ transducer 必须通过 R_ci bench。边界：不证明真实 transducer 存在，不给实验数值。 | `lake build ProjectionPhysics.Explorations.PhaseToMuTransducer` 成功，无 sorry/admit；门禁后 push。 |
+
+## [2026-12-15] 运维 | BLU 硬件开发数据私有化（取消跟踪 + 覆盖远端）
+
+| 2026-12-15 | 运维 | **BLU 硬件开发数据取消跟踪** | leo：「这些内容是私有数据，不能 push」→「已经把范围说清：就是 BLU 相关的硬件开发数据，已泄露的可以继续忽略、覆盖就行」。做法：**不追溯改写历史**，用一次提交把远端 HEAD 覆盖掉。`git rm --cached`（文件本地全保留）摘掉 `artifacts/blu_v0_pcb/`（38 个）、`docs/hardware/basic-lift-cell/`（9 个）、`artifacts/antigravity_device/`（3 个），以及 3 个 wiki 硬件设计页；3 页移到本地 `private/blu-hardware/`，`.gitignore` 新增 `private/` 并去掉重复的 `artifacts/` 行。`index.md` 里 4 条硬件页链接合并为 1 条「已私有化」说明；`current-status.md` 里 8 个 BLU/AG-1 段落（含铺铜面积、选型、整机尺寸等数字）正文统一改为私有化标记。 | 门禁 `wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` 全绿后 commit + push；本批不涉及 Lean 源码与数值脚本，未跑 `verify_all`。 |

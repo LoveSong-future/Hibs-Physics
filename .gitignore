@@ -14,3 +14,7 @@ manifests
 .claude/
 
 node_modules
+
+# BLU 硬件开发数据：2026-12-15 起取消跟踪，仅本地保留、不推送
+# （artifacts/ 与 docs/ 已整体忽略，这里单独点名 private/ 存放移出的 wiki 页）
+private/
