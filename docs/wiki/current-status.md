@@ -12,6 +12,19 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：PES defect→μ 攻击假设
+
+- 新增 `ProjectionPhysics/Explorations/PESDefectMuAttack.lean`：把最关键假设 \(\text{defect}\to\mu\) 写成明确可证伪的攻击点。
+- 定义 `DefectMuHypothesis D`：包含显式待检验字段 \(D(p)\ne0\Rightarrow\mu(p)\ne\mu_{\rm base}\)，没有把缺口藏进定义。
+- 定义 `AttackPoint`：三项必要条件
+  \[
+  D(p)\ne0\land\mu(p)\ne\mu_{\rm base}\land Pass3\sigma(\mu(p),\sigma)
+  \]
+  以及 `AttackGoal`：存在 \(p,\sigma>0\) 满足 AttackPoint。
+- 已证：攻击点必须有非零 defect、实际 μ 响应、3σ 显著；零 defect 或全局零 defect 谱不能攻击；无 μ 响应点不能攻击。
+- 边界：不声明 `DefectMuAttackConjecture` 在自然中成立，不给数值。
+- 编译成功，无 sorry/admit；新增 `theory-pes-defect-mu-attack.md` 并补 index/log。
+
 ## ★ 2026-12-15 session：PES defect 谱
 
 - 新增 `ProjectionPhysics/Explorations/PESDefectSpectrum.lean`：把 R_ci 扫参候选接回 PES 中微子构造。

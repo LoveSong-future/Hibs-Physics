@@ -66,6 +66,7 @@
 - [theory-pes-hidden-cycle.md](./theory-pes-hidden-cycle.md) — **PES 隐环流桥**：focus graph 单独不足；焦点环路 + 非零 defect 可生成 HiddenNeutrino 与反态
 - [theory-pes-focus-to-neutrino.md](./theory-pes-focus-to-neutrino.md) — **PES 焦点到中微子**：focus loop + defect 直接构造 HalfAngleFocus；n=3 无散度环流唯一性证明 defect 是唯一剩余幅值
 - [theory-pes-defect-spectrum.md](./theory-pes-defect-spectrum.md) — **PES defect 谱**：R_ci 扫参候选 + 非零 defect + 焦点环路 => HalfAngleFocus；零 defect 谱判死
+- [theory-pes-defect-mu-attack.md](./theory-pes-defect-mu-attack.md) — **PES defect→μ 攻击假设**：非零 defect + μ 响应 + R_ci>3σ 三项必要条件；零 defect 或无 μ 响应即判死
 - [theory-pps-formalization.md](./theory-pps-formalization.md) — **PPS 形式化骨架**：PPSCore/PPSFlowBridge/PPSNeutrinoFocus 三个模块，把相位共振、Q_A 同步、半角焦点做成可编译接口
 - [theory-pps-holonomy-cp.md](./theory-pps-holonomy-cp.md) — **PPS 继承相位与 CP 曲率**：继承相位 ⇔ plaquette 为零；CP 需要不可分解/不可积相位曲率
 - [theory-phase-to-mu-test.md](./theory-phase-to-mu-test.md) — **θ→μ 换能测试**：R_ci 与 μ 在 μ<1 下一一对应；纯相位平移必失败；驱动有效必须在 R_ci 上可见
