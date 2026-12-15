@@ -12,6 +12,25 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：R_ci 3σ 判决线
+
+- 新增 `ProjectionPhysics/Explorations/RciDecisionRule.lean`：把 θ→μ bench 推进到 3σ 判决线。
+- 证明：
+  \[
+  R_{ci}(\mu)=\mu/(1-\mu)
+  \]
+  \[
+  Pass3\sigma(\mu,\sigma)
+  \leftrightarrow
+  \mu>3\sigma/(1+3\sigma)
+  \]
+  \[
+  \mu_{\min}(\delta)=\delta/(1+\delta),\qquad
+  R_{ci}(\mu_{\min}(\delta))=\delta
+  \]
+- 边界：不给 \(\sigma,\delta\) 数值，不证明实验信号存在，不证明 θ→μ 真实成立。
+- 编译成功，无 sorry/admit；新增 `theory-rci-decision-rule.md` 并补 index/log。
+
 ## ★ 2026-12-15 session：BLU 硬件开发数据私有化
 
 - leo：「这些内容是私有数据，不能 push」→ 范围为 **BLU 相关硬件开发数据**；已泄露部分不追溯改写历史，只覆盖远端 HEAD。
