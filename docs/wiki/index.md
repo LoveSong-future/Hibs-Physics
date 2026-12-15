@@ -60,6 +60,7 @@
 - [theory-neutrino-applications-imagination.md](./theory-neutrino-applications-imagination.md) — **中微子应用分层落地图景**：把材料、能源、编程分成“已可落地 / 条件落地 / 想象层”；当前可做仿真、协议和判死实验，真实能量提取/通信/逻辑芯片必须先找到 \(\theta\to C\) 或 \(\theta\to\mu\) 换能
 - [theory-pregeometric-phase-substrate.md](./theory-pregeometric-phase-substrate.md) — **前几何相位基底**：借用 P=NP 的点种子扩张/超球面相位流/相位刚性，提出零点扩散→空间流→中微子半角隐相位的激进假设路线
 - [theory-zero-point-diffusion-hypothesis-matrix.md](./theory-zero-point-diffusion-hypothesis-matrix.md) — **零点扩散假设矩阵**：P=NP 结构与空间流/中微子相位缺口逐项匹配，列 H1–H8 前沿假设与死亡条件
+- [theory-pes-focus-graph.md](./theory-pes-focus-graph.md) — **PES 焦点图**：点种子扩张的可判焦点、焦点持续性、继承势回路相位为零、非零相位需要 defect
 - [theory-pps-formalization.md](./theory-pps-formalization.md) — **PPS 形式化骨架**：PPSCore/PPSFlowBridge/PPSNeutrinoFocus 三个模块，把相位共振、Q_A 同步、半角焦点做成可编译接口
 - [theory-pps-holonomy-cp.md](./theory-pps-holonomy-cp.md) — **PPS 继承相位与 CP 曲率**：继承相位 ⇔ plaquette 为零；CP 需要不可分解/不可积相位曲率
 - [theory-phase-to-mu-test.md](./theory-phase-to-mu-test.md) — **θ→μ 换能测试**：R_ci 与 μ 在 μ<1 下一一对应；纯相位平移必失败；驱动有效必须在 R_ci 上可见

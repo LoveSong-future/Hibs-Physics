@@ -12,6 +12,26 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：PES 焦点图
+
+- 新增 `ProjectionPhysics/Explorations/PESFocusGraph.lean`：把零点扩散假设矩阵中的“种子 → 扩张 → 焦点 → 相位”做成最小 Lean 骨架。
+- 定义 `FocusGraph`、`reach`、`IsFocusAt`；复用 `PPSCore.SeedExpansion`。
+- 证明：
+  \[
+  IsFocusAt(G,x,n)\Rightarrow IsFocusAt(G,x,n+1)
+  \]
+  且有限图上焦点可判定。
+- 证明继承势相位沿四边回路为零：
+  \[
+  \kappa=0
+  \]
+  非零回路相位必须来自 defect：
+  \[
+  \kappa+\delta\ne0\leftrightarrow\delta\ne0
+  \]
+- 边界：不证明真实零点、真实 focus defect、中微子隐相位或 CP 数值。
+- 编译成功，无 sorry/admit；新增 `theory-pes-focus-graph.md` 并补 index/log。
+
 ## ★ 2026-12-15 session：零点扩散假设矩阵
 
 - 新增 `docs/wiki/theory-zero-point-diffusion-hypothesis-matrix.md`：回答“这件事有没有推进”，并把 PPS 线升级为可判死的假设矩阵。
