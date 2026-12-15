@@ -63,6 +63,7 @@
 - [theory-pps-holonomy-cp.md](./theory-pps-holonomy-cp.md) — **PPS 继承相位与 CP 曲率**：继承相位 ⇔ plaquette 为零；CP 需要不可分解/不可积相位曲率
 - [theory-phase-to-mu-test.md](./theory-phase-to-mu-test.md) — **θ→μ 换能测试**：R_ci 与 μ 在 μ<1 下一一对应；纯相位平移必失败；驱动有效必须在 R_ci 上可见
 - [theory-rci-decision-rule.md](./theory-rci-decision-rule.md) — **R_ci 3σ 判决线**：\(R_{ci}=\mu/(1-\mu)\)，3σ 对应 \(\mu>3\sigma/(1+3\sigma)\)，分辨率 δ 对应 \(\mu_{\min}=\delta/(1+\delta)\)
+- [theory-rci-systematics.md](./theory-rci-systematics.md) — **R_ci 系统误差判死**：q/B 不变时 R_ci 才能唯一识别 μ；q 或 B 漂移可伪造任意频移
 - [theory-flow-gauge-dynamics.md](./theory-flow-gauge-dynamics.md) — **流动动力学与隐相位非阿贝尔规范结构**：\(Q_A\) 抹平动力学精确式、任意维隐相位纯规范联络/holonomy/plaquette；四维是 \(d=4\) 特例
 - [theory-neutral-hidden-oscillation.md](./theory-neutral-hidden-oscillation.md) — **电中性隐纤维环流**：零散度环流解释中微子电中性，流强给质量平方，环流取向给 ν/ν̄ 轻子号；弱手征仍未推出
 - [theory-neutrino-recombination.md](./theory-neutrino-recombination.md) — **中微子读出重组**：把电中性、质量、轻子号、PMNS CP、holonomy 非共轭读出打包；弱手征与三味仍未推出

@@ -12,6 +12,20 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：R_ci 系统误差判死
+
+- 新增 `ProjectionPhysics/Explorations/RciSystematics.lean`：把 θ→μ bench 推进到系统误差识别层。
+- 定义：
+  \[
+  qbGain=(q_{\rm on}/q_{\rm off})(B_{\rm on}/B_{\rm off})
+  \]
+  \[
+  R_{ci}^{\rm obs}=qbGain/(1-\mu)-1
+  \]
+- 证明：q/B 不变时 \(R_{ci}^{obs}=R_{ci}(\mu)\)；μ=0 时 q 或 B 漂移可伪造任意 R_ci；无 q/B 对照时同一 R_ci 可由不同 μ 解释。
+- 结论：R_ci 单独不能证明 μ，q/B 对照是 μ 识别的必要条件。
+- 编译成功，无 sorry/admit；新增 `theory-rci-systematics.md` 并补 index/log。
+
 ## ★ 2026-12-15 session：R_ci 3σ 判决线
 
 - 新增 `ProjectionPhysics/Explorations/RciDecisionRule.lean`：把 θ→μ bench 推进到 3σ 判决线。

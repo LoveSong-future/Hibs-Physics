@@ -528,6 +528,10 @@
 
 | 2026-12-15 | 运维 | **BLU 硬件开发数据取消跟踪** | leo：「这些内容是私有数据，不能 push」→「已经把范围说清：就是 BLU 相关的硬件开发数据，已泄露的可以继续忽略、覆盖就行」。做法：**不追溯改写历史**，用一次提交把远端 HEAD 覆盖掉。`git rm --cached`（文件本地全保留）摘掉 `artifacts/blu_v0_pcb/`（38 个）、`docs/hardware/basic-lift-cell/`（9 个）、`artifacts/antigravity_device/`（3 个），以及 3 个 wiki 硬件设计页；3 页移到本地 `private/blu-hardware/`，`.gitignore` 新增 `private/` 并去掉重复的 `artifacts/` 行。`index.md` 里 4 条硬件页链接合并为 1 条「已私有化」说明；`current-status.md` 里 8 个 BLU/AG-1 段落（含铺铜面积、选型、整机尺寸等数字）正文统一改为私有化标记。 | 门禁 `wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` 全绿后 commit + push；本批不涉及 Lean 源码与数值脚本，未跑 `verify_all`。 |
 
+## [2026-12-15] 形式化 | R_ci 系统误差判死
+
+| 2026-12-15 | 形式化 | **新增 `RciSystematics.lean` + `theory-rci-systematics.md`** | leo：「继续」后把 θ→μ bench 推进到系统误差识别层。定义 qbGain=(q_on/q_off)(B_on/B_off) 与 observedRci=qbGain/(1−μ)−1；证明 q/B 不变时 observedRci=R_ci(μ)，μ=0 时 q 或 B 漂移可伪造任意频移，且无 q/B 对照时同一 R_ci 可由不同 μ 解释。结论：R_ci 单独不能证明 μ，q/B 对照是 μ 识别的必要条件。 | `lake build ProjectionPhysics.Explorations.RciSystematics` 成功，无 sorry/admit；门禁后 push。 |
+
 ## [2026-12-15] 形式化 | R_ci 3σ 判决线
 
 | 2026-12-15 | 形式化 | **新增 `RciDecisionRule.lean` + `theory-rci-decision-rule.md`** | leo：「继续」后把 θ→μ bench 推进到 3σ 判决线。证明 R_ci=μ/(1−μ)，Pass3σ 等价于 μ>3σ/(1+3σ)，分辨率 δ 的 μ 下限 μ_min=δ/(1+δ)，且 R_ci(μ_min)=δ。边界：不给 σ/δ 数值，不证明实验信号或 θ→μ 真实成立。 | `lake build ProjectionPhysics.Explorations.RciDecisionRule` 成功，无 sorry/admit；门禁后 push。 |
