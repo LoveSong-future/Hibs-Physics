@@ -134,3 +134,7 @@ hf1-cad,local,ProjectionPhysics,artifact,hf1.png,hardware/hf1/mechanical/hf1.png
 hf1-electrodes,local,ProjectionPhysics,artifact,field.csv,hardware/hf1/verification/field.csv,compiled,hardware/hf1/README.md,理想场间隙扫描
 hf1-wave,local,ProjectionPhysics,artifact,transient.csv,hardware/hf1/verification/transient.csv,compiled,hardware/hf1/README.md,ngspice 瞬态抽样
 hf1-plot,local,ProjectionPhysics,artifact,transient.svg,hardware/hf1/verification/transient.svg,compiled,hardware/hf1/README.md,差分接收仿真波形
+hf1p-20261215,local,ProjectionPhysics,artifact,pocket,hardware/hf1/pocket/,compiled,docs/wiki/current-status.md,小型板电路提示词与 KiCad 版图和检查
+hf1p-sch,local,ProjectionPhysics,artifact,HF1P-circuit.svg,hardware/hf1/pocket/HF1P-circuit.svg,compiled,hardware/hf1/pocket/README.md,带提示词的电路图
+hf1p-map,local,ProjectionPhysics,artifact,HF1P-copper.svg,hardware/hf1/pocket/HF1P-copper.svg,compiled,hardware/hf1/pocket/README.md,小型设备双面走线
+hf1p-parts,local,ProjectionPhysics,artifact,HF1P-BOM.csv,hardware/hf1/pocket/HF1P-BOM.csv,compiled,hardware/hf1/pocket/README.md,小型板材料

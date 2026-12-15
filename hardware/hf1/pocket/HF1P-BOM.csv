@@ -1,0 +1,13 @@
+Reference,Part,Specification,Footprint,Per_node,Pair
+U1,Microchip ATTINY85-20SU,3.3 V 8 MHz preprogrammed,SOIJ-8 EIAJ 8S2 1.27 mm,1,2
+R1 R3 R4,Thick film,1 Mohm 1% 0.1 W,0603,3,6
+R2,Thick film,820 kohm 1% 0.1 W,0603,1,2
+R5 R6,Thick film,330 ohm 1% 0.1 W,0603,2,4
+R7,Thick film,10 kohm 1% 0.1 W,0603,1,2
+C1,Decoupling,100 nF X7R 10 V 10%,0603,1,2
+C2,Bulk,1 uF X7R 10 V 10%,0603,1,2
+J1,Flying leads,30 AWG insulated stranded wire,6 pads 1.60 mm pitch no paste,1,2
+PCB,HF1P A,FR-4 1 mm 35 um copper,32 x 24 mm,1,2
+E1 E2,Masked copper electrodes,Integral PCB features,10 x 9 mm,2,4
+FIX,Matched insulating rails,0.50 mm thick including adhesive each,24 x 3 mm outside electrode area,,2
+PS,Independent floating supply,3.3 V limited to 30 mA at bring-up,External,1,2
