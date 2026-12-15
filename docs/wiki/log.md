@@ -528,6 +528,10 @@
 
 | 2026-12-15 | 运维 | **BLU 硬件开发数据取消跟踪** | leo：「这些内容是私有数据，不能 push」→「已经把范围说清：就是 BLU 相关的硬件开发数据，已泄露的可以继续忽略、覆盖就行」。做法：**不追溯改写历史**，用一次提交把远端 HEAD 覆盖掉。`git rm --cached`（文件本地全保留）摘掉 `artifacts/blu_v0_pcb/`（38 个）、`docs/hardware/basic-lift-cell/`（9 个）、`artifacts/antigravity_device/`（3 个），以及 3 个 wiki 硬件设计页；3 页移到本地 `private/blu-hardware/`，`.gitignore` 新增 `private/` 并去掉重复的 `artifacts/` 行。`index.md` 里 4 条硬件页链接合并为 1 条「已私有化」说明；`current-status.md` 里 8 个 BLU/AG-1 段落（含铺铜面积、选型、整机尺寸等数字）正文统一改为私有化标记。 | 门禁 `wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` 全绿后 commit + push；本批不涉及 Lean 源码与数值脚本，未跑 `verify_all`。 |
 
+## [2026-12-15] 形式化 | PES 维度锁定：平面涌现法向与半角旋量
+
+| 2026-12-15 | 形式化 | **新增 `PESDimensionLock.lean` + `theory-pes-dimension-lock.md`** | leo：「需要了解更加底层的原理，而不是单纯攻击已有结论；可以开始推进」。构造性推进：定义 CliffordPlanePair 与 planeNormal；从两个反交换 Pauli 平面生成元构造第三法向 σ₃，证明平面乘积平方为 −1、法向平方为 1、法向与平面反交换，并证明法向半角旋量满足 U(2π)=−I、U(4π)=I。不重复 DimensionSelection 的唯一性论证。 | `lake build ProjectionPhysics.Explorations.PESDimensionLock` 成功，无 sorry/admit；门禁后 push。 |
+
 ## [2026-12-15] 形式化 | 从 R_ci 反解 defect→μ 耦合
 
 | 2026-12-15 | 形式化 | **新增 `PESRciCouplingMeasure.lean` + `theory-pes-rci-coupling-measure.md`** | leo：「继续推进下去」。把线性 defect→μ 模型推进到实验反解层：定义 muOfRci 与 inferredCoupling；证明 μ_of_R(R_ci(μ))=μ、R_ci(μ_of_R(R))=R、线性模型下 c_inferred=c；证明 R_ci 差值公式和 cD 符号决定 R_ci 变化方向。边界：不声明真实实验已测出 coupling。 | `lake build ProjectionPhysics.Explorations.PESRciCouplingMeasure` 成功，无 sorry/admit；门禁后 push。 |

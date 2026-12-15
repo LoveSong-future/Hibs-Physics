@@ -12,6 +12,23 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：PES 维度锁定
+
+- 新增 `ProjectionPhysics/Explorations/PESDimensionLock.lean`：转向构造性基础推进。
+- 定义 `CliffordPlanePair`、`pauliPlanePair`、`planeNormal`：
+  \[
+  n=-i\,ab,\qquad a^2=b^2=1,\qquad ab=-ba
+  \]
+- 证明：
+  - Pauli 平面乘积平方为 \(-1\)；
+  - \(planeNormal(pauliPlanePair)=\sigma_3\)；
+  - \(n^2=1\)；
+  - 第三法向与两个平面方向均反交换；
+  - 法向旋量 \(U(\theta)=\cos(\theta/2)I+\sin(\theta/2)i\sigma_3\) 满足 \(U(2\pi)=-I\)、\(U(4\pi)=I\)。
+- 不重复 `DimensionSelection` 的唯一性论证；本页只处理“第三方向如何生成”。
+- 边界：不证自然必须先有该平面生成元，不给 PMNS/CP/质量尺度数值。
+- 编译成功，无 sorry/admit；新增 `theory-pes-dimension-lock.md` 并补 index/log。
+
 ## ★ 2026-12-15 session：从 R_ci 反解 defect→μ 耦合
 
 - 新增 `ProjectionPhysics/Explorations/PESRciCouplingMeasure.lean`：把线性 defect→μ 模型推进到实验可反解层。
