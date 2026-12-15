@@ -528,6 +528,10 @@
 
 | 2026-12-15 | 运维 | **BLU 硬件开发数据取消跟踪** | leo：「这些内容是私有数据，不能 push」→「已经把范围说清：就是 BLU 相关的硬件开发数据，已泄露的可以继续忽略、覆盖就行」。做法：**不追溯改写历史**，用一次提交把远端 HEAD 覆盖掉。`git rm --cached`（文件本地全保留）摘掉 `artifacts/blu_v0_pcb/`（38 个）、`docs/hardware/basic-lift-cell/`（9 个）、`artifacts/antigravity_device/`（3 个），以及 3 个 wiki 硬件设计页；3 页移到本地 `private/blu-hardware/`，`.gitignore` 新增 `private/` 并去掉重复的 `artifacts/` 行。`index.md` 里 4 条硬件页链接合并为 1 条「已私有化」说明；`current-status.md` 里 8 个 BLU/AG-1 段落（含铺铜面积、选型、整机尺寸等数字）正文统一改为私有化标记。 | 门禁 `wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` 全绿后 commit + push；本批不涉及 Lean 源码与数值脚本，未跑 `verify_all`。 |
 
+## [2026-12-15] 研究 | 零点扩散假设矩阵
+
+| 2026-12-15 | 研究 | **新增 `theory-zero-point-diffusion-hypothesis-matrix.md`** | leo 重问「这件事有没有推进？希望做更前沿假设和猜想推荐；用 P=NP 仓库核心匹配本仓库，解释空间流动来源和中微子相位来源」。页面整理已有推进：PPS 假设页、PPS 四个 Lean 模块、θ→μ 测试链；给出 P=NP 结构与本仓库主线映射；提出 H1–H8：零点扩散、相位梯度流、维度来自共振平面、半角焦点隐相位、μ 为相位同步进度、CP 为不可积 holonomy、质量尺度来自 R/a/g/c、零点能不可直接提取。每条给死亡条件。 | 只新增 wiki 页并补 index/current-status/log；未改 Lean。明确未证 PES 存在、零点能提取、意识能量或 θ→μ 实验成立。门禁后 push。 |
+
 ## [2026-12-15] 形式化 | μ 主线读出桥
 
 | 2026-12-15 | 形式化 | **新增 `MuMainlineBridge.lean` + `theory-mu-mainline-bridge.md`** | leo：「解释一下，和主线的关系是什么，继续推进干净的线索」。把探索协议接回主线：证明 massFactor=1−μ、updateMu 与 R_ci 是同一个 μ 的读出；证明 massFactor(updateMu)=(1−η)massFactor、R_ci(μ′)=(R_ci(μ)+η)/(1−η)，η>0 时 R_ci 严格升高；3σ 候选信号等价地压低质量响应因子 massFactor<1/(1+3σ)。边界：不证明真实 μ 更新或实验信号存在。 | `lake build ProjectionPhysics.Explorations.MuMainlineBridge` 成功，无 sorry/admit；门禁后 push。 |

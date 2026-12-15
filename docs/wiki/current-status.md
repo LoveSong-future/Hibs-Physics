@@ -12,6 +12,14 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：零点扩散假设矩阵
+
+- 新增 `docs/wiki/theory-zero-point-diffusion-hypothesis-matrix.md`：回答“这件事有没有推进”，并把 PPS 线升级为可判死的假设矩阵。
+- 明确已有推进：PPS 假设页、PPSCore/PPSFlowBridge/PPSNeutrinoFocus/PPSHolonomyCP、θ→μ 测试链、R_ci 判决/系统误差/探索协议。
+- 给出 P=NP 结构与本仓库主线的逐项匹配：点种子圆扩张、能量半径律、超球面共振、能量流→相位、相位刚性、圆终对象、空间耦合。
+- 提出 H1–H8 前沿假设：零点扩散、空间流来自相位梯度、维度来自共振平面数、中微子隐相位来自焦点环绕、μ 是相位同步进度、CP 来自不可积 holonomy、质量尺度来自 \(R,a,g,c\)、零点能不可直接提取。
+- 每条均给死亡条件；明确不声称 PES 存在、零点能可提取、意识能量可测或 \(\theta\to\mu\) 已实验成立。
+
 ## ★ 2026-12-15 session：μ 主线读出桥
 
 - 新增 `ProjectionPhysics/Explorations/MuMainlineBridge.lean`：把探索协议接回主线。
