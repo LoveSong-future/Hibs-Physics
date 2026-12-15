@@ -1,0 +1,12 @@
+set_io clk 35
+set_io reset_n 10
+set_io tx_i 4
+set_io tx_q 2
+set_io tx_en 47
+set_io rx_i 45
+set_io rx_q 3
+set_io pending 48
+set_io cs_n 43
+set_io sck 38
+set_io mosi 34
+set_io miso 31

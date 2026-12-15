@@ -1,0 +1,17 @@
+# Scan only the paired instrument. Telemetry is provided by the receiver.
+let r6 0
+scan
+if linked {
+  fix
+  if fixed {
+    print r1
+    print r2
+    repeat 2 {
+      send "GSC ready"
+      if acked {
+        add r6 1
+      }
+    }
+  }
+}
+print r6

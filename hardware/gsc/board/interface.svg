@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 838" width="1240" height="838">
+<defs>
+ <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#0b726b" d="M0 0L8 4L0 8Z"/></marker>
+ <style>text{font-family:Helvetica,Arial,sans-serif;fill:#102d40;font-size:18px}.h{font-size:23px;font-weight:bold}.s{font-size:16px;fill:#456073}.lab{fill:#08746b;letter-spacing:2px;font-size:16px;font-weight:bold}.trace{stroke:#0b726b;stroke-width:2.5;fill:none}.dot{fill:#0b726b}</style>
+</defs>
+<rect width="1240" height="838" fill="#f4f8f8"/>
+<text x="48" y="48" class="lab">GSC  /  01       •       INTERFACE DRAWING      /      REV A</text>
+<text x="48" y="103" style="font-size:38px;font-weight:bold">Paired field modem</text>
+<text x="1180" y="98" class="s" text-anchor="end">3.3 V logic    /    All channels share the local ground</text>
+<rect x="44" y="138" width="1152" height="168" rx="12" fill="white"/>
+<text x="68" y="174" class="lab">A   /   DIGITAL TEST   ·   CROSS-CONNECT THE RETURN PATH IN THE SAME WAY</text>
+<g class="trace" marker-end="url(#arr)">
+<path d="M225 230H325"/><path d="M520 213H630l8 -7 12 14 12 -14 12 14 12 -14 8 7H891"/>
+<path d="M520 259H630l8 -7 12 14 12 -14 12 14 12 -14 8 7H891"/></g>
+<text x="70" y="228" class="h">Host A</text><text x="70" y="256" class="s">GVM · SPI 0</text>
+<text x="344" y="228" class="h">FPGA A</text><text x="344" y="256" class="s">1A.1 / 1A.2</text>
+<text x="709" y="206" class="s">I    R1   1k</text><text x="709" y="252" class="s">Q  R2   1k</text>
+<text x="920" y="228" class="h">FPGA B</text><text x="920" y="256" class="s">1A.4 / 1A.7</text>
+<rect x="44" y="322" width="1152" height="449" rx="12" fill="white"/>
+<text x="68" y="360" class="lab">B   /   EXPERIMENTAL ANALOG PATH   ·   REPEAT ONCE FOR EACH OF I AND Q</text>
+<text x="70" y="407" class="h">TX</text><text x="156" y="408" class="s">U2   LVC2G125</text>
+<g class="trace">
+<path d="M72 454H175M175 422V486L242 454Z M242 454H312l9 -8 14 16 14 -16 14 16 14 -16 9 8H508
+c0 -26 30 -26 30 0 c0 -26 30 -26 30 0 c0 -26 30 -26 30 0 c0 -26 30 -26 30 0 H675V478m-18 0h36m-30 6h24m-18 6h12"/>
+<path d="M449 454V404H547M210 471V495"/></g>
+<circle cx="449" cy="454" r="4" class="dot"/>
+<text x="318" y="433">R3 / R4</text><text x="325" y="485" class="s">1 kΩ</text>
+<text x="560" y="410" class="s">Schottky clamps to GND and 3V3</text>
+<text x="496" y="490" class="s">L1 / L2</text><text x="132" y="515" class="s">/OE low on bench</text>
+<text x="769" y="450" class="h">Counter-wound pair</text><text x="769" y="479" class="s">One PCB per axis · orthogonal fixture</text>
+<path d="M67 539H1173" stroke="#cddde2"/>
+<text x="70" y="580" class="h">RX</text>
+<g class="trace">
+<path d="M80 644 H195 M195 628V660M204 628V660M204 644H406M406 621V703L488 662Z M488 662H777M777 621V703L859 662Z M859 662H1080" marker-end="url(#arr)"/>
+<path d="M265 644v15l-7 7 14 10 -14 10 14 10 -7 7v20M406 682H369V733H330M369 733H422l8 -7 12 14 12 -14 12 14 12 -14 8 7H543V662M777 683H721V722"/>
+</g>
+<g class="dot"><circle cx="265" cy="644" r="4"/><circle cx="543" cy="662" r="4"/><circle cx="369" cy="733" r="4"/></g>
+<text x="68" y="625" class="s">Pickup</text><text x="168" y="612" class="s">100 nF</text>
+<text x="223" y="751" class="s">Vmid</text><text x="283" y="691" class="s">10k</text>
+<text x="394" y="601">TLV9062</text><text x="417" y="652">+</text><text x="417" y="685">−</text>
+<text x="290" y="751" class="s">10k to Vmid</text><text x="445" y="719" class="s">100k</text>
+<text x="760" y="601">TLV3202</text><text x="788" y="667">+</text><text x="788" y="689">−</text>
+<text x="699" y="747" class="s">Vmid</text><text x="932" y="639" class="s">RX I / Q</text>
+<text x="68" y="810" class="s">Vmid = 1.65 V   ·   R5/R6 10k divider + 10 µF    /    Bypass each IC with 100 nF    /    Use path A or B separately</text>
+</svg>

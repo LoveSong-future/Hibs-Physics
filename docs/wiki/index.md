@@ -6,6 +6,7 @@
 - [SCHEMA.md](./SCHEMA.md)
 - [project-overview.md](./project-overview.md)
 - [current-status.md](./current-status.md)
+- [GSC-1 总结提炼报告](../../hardware/gsc/REPORT.md) · [通信程序与硬件](../../hardware/gsc/README.md)
 - [HF2 相位输入、μ 预测和独立读出](../../hardware/hf2/README.md) · [HF1 历代图件](../../hardware/hf1/gallery/README.md)
 - [HF1 四格点计算核与电场通信台架](../../hardware/hf1/README.md) — 独立工程设计、验证范围和换能判据
 - [sources-and-data.md](./sources-and-data.md)

@@ -1,0 +1,6 @@
+(footprint "J1" (version 20211014) (generator gsc) (layer "F.Cu") (attr through_hole)
+(fp_text reference "REF**" (at 0 -1.8) (layer "F.Fab") hide (effects (font (size 0.8 0.8) (thickness 0.12))))
+(fp_text value "WINDING" (at 0 4.34) (layer "F.Fab") hide (effects (font (size 0.8 0.8) (thickness 0.12))))
+(pad "1" thru_hole circle (at 0 0) (size 1.7 1.7) (drill 0.9) (layers "*.Cu" "*.Mask"))
+(pad "2" thru_hole circle (at 0 2.54) (size 1.7 1.7) (drill 0.9) (layers "*.Cu" "*.Mask"))
+)

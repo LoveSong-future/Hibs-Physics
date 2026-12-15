@@ -1,0 +1,4 @@
+{
+  "transport":"udp", "local":42, "peer":7, "ip":"127.0.0.1", "port":42420, "band":2,
+  "sample":{"source":"fixture", "map":101, "mm":[3606,5000,5385,6403]}
+}

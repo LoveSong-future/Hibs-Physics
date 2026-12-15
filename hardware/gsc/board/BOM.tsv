@@ -1,0 +1,18 @@
+Designator	Qty per node	Part	Function	Status
+U1	1	iCEBreaker iCE40UP5K-SG48 12 MHz	SPI modem	FPGA bitstream provided
+H1	1	Linux host with 3.3 V SPI	compiler + VM + frame processing	Node.js and spidev required
+J1	1 set	PMOD leads + common ground	host and dedicated cross-connect	3.3 V logic
+R1 R2	2	1 kΩ 1% 0.125 W	series resistors for direct digital loop	test cable
+L1 L2	2	GSC-Coil PCB 50 x 50 x 0.8 mm	two orthogonal source coupons	optional experimental fixture
+U2	1	SN74LVC2G125	buffered IQ outputs	external prototype
+R3 R4	2	1 kΩ 1% 0.125 W	limit drive per coil	external prototype
+D1-D4	4	BAT54	clamp coil nodes to both rails	external prototype
+L3 L4	2	independent calibrated pickup heads	IQ channels	external instrument
+U3	1	TLV9062	dual gain stage	external prototype
+U4	1	TLV3202	dual zero-cross comparators	external prototype
+R5-R10	6	10 kΩ 1%	bias divider + two returns + two gain legs	external prototype
+R11 R12	2	100 kΩ 1%	feedback for gain of 11	external prototype
+C1-C3	3	100 nF X7R	IC bypass	external prototype
+C4 C5	2	100 nF	input coupling	external prototype
+C6	1	10 µF 6.3 V X7R	midpoint bypass	external prototype
+A1-A4	4 per site	calibrated ranging anchors	independent mm telemetry	not supplied

@@ -1,0 +1,19 @@
+SET r6 0
+SCAN
+JZ r0 skip0
+FIX
+JZ r4 skip1
+PRINT r1
+PRINT r2
+SET r8 2
+loop2:
+SEND "GSC ready"
+JZ r5 skip3
+ADD r6 1
+skip3:
+ADD r8 -1
+JNZ r8 loop2
+skip1:
+skip0:
+PRINT r6
+HALT

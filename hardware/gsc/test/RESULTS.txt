@@ -1,0 +1,17 @@
+GSC-1 / Rev A / 2026-12-15 / pre-hardware
+Node.js 24.14.1 / 6 groups passed. CRC 0x29b1 for "123456789".
+Flipped every one of 512 bits separately; all rejected. Wrong key, address,
+band, stale timestamp, nonce collision, collinear map and bad residual rejected.
+GSL -> GSA -> GVM1 rebuilt byte-for-byte. Invalid images and runaway loops rejected.
+Separate local UDP processes: band 1 timeout, band 2 reply, 2 delivered ACKs.
+Fixture map 101, mm: [3606,5000,5385,6403]. Solution [2000.1747,3000.2419].
+Max absolute range residual 0.1738 mm. Synthetic inputs, no accuracy claim.
+Icarus Verilog 13.0: 480 and 12000 clock ticks per symbol, three paired
+SPI/IQ/SPI frame round trips at each setting. Reversed IQ and short SPI rejected.
+Yosys 0.71, nextpnr-ice40 0.11.1, UP5K SG48 seed 42, IceStorm icepack.
+3339/5280 logic cells; 12 IO; internal clock estimate 32.35 MHz, target 12 MHz.
+fpga/gsc.bin SHA-256 a2a10808904d2a64a3ede757c1907f4b6d26f72183adf9da597ed0f9802ac6ff
+KiCad 10.0.8 coil DRC: 0 violations, 0 unconnected. One via, two terminal holes.
+Min nonadjacent track gap F/B 0.550/0.442 mm, nonincident via gap 0.325 mm.
+Sculta 0.4.7 strict scene OK, 71 solids. No physical board, coil, anchor,
+Linux SPI, range or non-EM communication tests were performed.
