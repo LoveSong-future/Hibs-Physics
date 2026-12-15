@@ -528,6 +528,10 @@
 
 | 2026-12-15 | 运维 | **BLU 硬件开发数据取消跟踪** | leo：「这些内容是私有数据，不能 push」→「已经把范围说清：就是 BLU 相关的硬件开发数据，已泄露的可以继续忽略、覆盖就行」。做法：**不追溯改写历史**，用一次提交把远端 HEAD 覆盖掉。`git rm --cached`（文件本地全保留）摘掉 `artifacts/blu_v0_pcb/`（38 个）、`docs/hardware/basic-lift-cell/`（9 个）、`artifacts/antigravity_device/`（3 个），以及 3 个 wiki 硬件设计页；3 页移到本地 `private/blu-hardware/`，`.gitignore` 新增 `private/` 并去掉重复的 `artifacts/` 行。`index.md` 里 4 条硬件页链接合并为 1 条「已私有化」说明；`current-status.md` 里 8 个 BLU/AG-1 段落（含铺铜面积、选型、整机尺寸等数字）正文统一改为私有化标记。 | 门禁 `wiki_check` / `wiki_lint --strict=v2` / `raw_manifest_check` 全绿后 commit + push；本批不涉及 Lean 源码与数值脚本，未跑 `verify_all`。 |
 
+## [2026-12-15] 形式化 | μ 主线读出桥
+
+| 2026-12-15 | 形式化 | **新增 `MuMainlineBridge.lean` + `theory-mu-mainline-bridge.md`** | leo：「解释一下，和主线的关系是什么，继续推进干净的线索」。把探索协议接回主线：证明 massFactor=1−μ、updateMu 与 R_ci 是同一个 μ 的读出；证明 massFactor(updateMu)=(1−η)massFactor、R_ci(μ′)=(R_ci(μ)+η)/(1−η)，η>0 时 R_ci 严格升高；3σ 候选信号等价地压低质量响应因子 massFactor<1/(1+3σ)。边界：不证明真实 μ 更新或实验信号存在。 | `lake build ProjectionPhysics.Explorations.MuMainlineBridge` 成功，无 sorry/admit；门禁后 push。 |
+
 ## [2026-12-15] 形式化 | θ→μ 探索协议
 
 | 2026-12-15 | 形式化 | **新增 `MuSearchProtocol.lean` + `theory-mu-search-protocol.md`** | leo：「我们要做的目标不是解释，而是探索；继续推进线索」。把探索目标写成可记录判据：定义 DriveParams 扫参轴、GeometryWindow、RciObservation、ControlsOk、Significant、Candidate 与 ReplicatedSignal；证明复现目标蕴含探索目标。边界：不声明真实候选或复现存在，不填实验数值。 | `lake build ProjectionPhysics.Explorations.MuSearchProtocol` 成功，无 sorry/admit；门禁后 push。 |

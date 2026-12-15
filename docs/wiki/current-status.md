@@ -12,6 +12,36 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：μ 主线读出桥
+
+- 新增 `ProjectionPhysics/Explorations/MuMainlineBridge.lean`：把探索协议接回主线。
+- 证明同一个 μ 同时控制：
+  \[
+  massFactor=1-\mu
+  \]
+  \[
+  updateMu:\ \mu\mapsto\mu+\eta(1-\mu)
+  \]
+  \[
+  R_{ci}=massFactor^{-1}-1
+  \]
+- 证明：
+  \[
+  massFactor(updateMu(s,\eta))=(1-\eta)massFactor(s)
+  \]
+  \[
+  R_{ci}(\mu')=(R_{ci}(\mu)+\eta)/(1-\eta)
+  \]
+  \[
+  0<\eta<1\Rightarrow R_{ci}(\mu)<R_{ci}(\mu')
+  \]
+- 证明 3σ 候选信号等价地压低质量响应因子：
+  \[
+  massFactor<1/(1+3\sigma)
+  \]
+- 明确边界：不证明真实 μ 更新或真实实验信号存在。
+- 编译成功，无 sorry/admit；新增 `theory-mu-mainline-bridge.md` 并补 index/log。
+
 ## ★ 2026-12-15 session：θ→μ 探索协议
 
 - 新增 `ProjectionPhysics/Explorations/MuSearchProtocol.lean`：把探索目标写成可记录、可判死的结构。
