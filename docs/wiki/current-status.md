@@ -12,6 +12,18 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：PES 焦点到中微子
+
+- 新增 `ProjectionPhysics/Explorations/PESFocusToNeutrino.lean`：合并半角相位桥与隐环流桥。
+- 定义 `focusFlowState`：零空间流、defect 半角相位、\(\mu=0\)；证明其全局中性、费米型、neutrino-like。
+- 构造：
+  \[
+  halfAngleFocusOfFocusLoop : FocusLoopWithDefect \to HalfAngleFocus
+  \]
+- 基础假设攻击：在 \(n=3\) 上证明无散度隐环流必为常值，且 \(h_0=c\Rightarrow h=constantCycle(c)\)。因此 defect 不是随意塞入形状，而是无散度后唯一剩余的幅值自由度。
+- 证明 defect=0 时环流为零，不能给 HiddenNeutrino。
+- 编译成功，无 sorry/admit；新增 `theory-pes-focus-to-neutrino.md` 并补 index/log。
+
 ## ★ 2026-12-15 session：PES 隐环流桥
 
 - 新增 `ProjectionPhysics/Explorations/PESHiddenCycle.lean`：测试 focus graph 能否给出 HiddenNeutrino。
