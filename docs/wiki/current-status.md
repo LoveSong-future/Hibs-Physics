@@ -12,6 +12,23 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：线性 defect→μ 最小模型
+
+- 新增 `ProjectionPhysics/Explorations/PESLinearDefectMu.lean`：把缺陷到 μ 的假设推进为最小可标定模型。
+- 定义 `LinearDefectMuLaw D`：
+  \[
+  \mu(p)=\mu_{\rm base}+cD(p),\qquad c\ne0
+  \]
+- 证明：
+  - \(\mu(p)-\mu_{\rm base}=cD(p)\)；
+  - \(c\ne0\) 且 \(D(p)\ne0\Rightarrow\mu(p)\ne\mu_{\rm base}\)；
+  - 线性律生成上一轮 `DefectMuHypothesis`；
+  - 攻击点等价于 \(D(p)\ne0\land cD(p)\ne0\land Pass3\sigma\)；
+  - \(cD>0\Rightarrow\mu>\mu_{\rm base}\)，\(cD<0\Rightarrow\mu<\mu_{\rm base}\)；
+  - 在 \(\mu_{\rm base}=0\) 时负向响应不能通过正 3σ 起算判决。
+- 边界：不证明线性律或 \(c\) 真实存在本身；只证明候选模型内部条件。
+- 编译成功，无 sorry/admit；新增 `theory-pes-linear-defect-mu.md` 并补 index/log。
+
 ## ★ 2026-12-15 session：PES defect→μ 攻击假设
 
 - 新增 `ProjectionPhysics/Explorations/PESDefectMuAttack.lean`：把最关键假设 \(\text{defect}\to\mu\) 写成明确可证伪的攻击点。
