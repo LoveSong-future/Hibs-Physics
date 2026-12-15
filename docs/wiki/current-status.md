@@ -12,6 +12,23 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：PES 判死表
+
+- 新增 `ProjectionPhysics/Explorations/PESDeathRules.lean`：把前几何相位基底的“哪些猜想死了/哪些仍存活”写成可编译判死表。
+- 已死路线：
+  - 单值势相位产生非零回路相位；
+  - defect=0 产生相位；
+  - 全局 defect 平移改变质量响应；
+  - q/J/massFactor 读全局 defect；
+  - 可分解/纯规范相位制造 CP；
+  - 零点能无换能账本直接供能。
+- 存活路线：
+  - 局部不可积 focus defect；
+  - 半角焦点保持费米型；
+  - 焦点持续性；
+  - q/B 受控下的 \(R_{ci}\) 探索。
+- 编译成功，无 sorry/admit；新增 `theory-pes-death-rules.md` 并补 index/log。
+
 ## ★ 2026-12-15 session：PES 焦点图
 
 - 新增 `ProjectionPhysics/Explorations/PESFocusGraph.lean`：把零点扩散假设矩阵中的“种子 → 扩张 → 焦点 → 相位”做成最小 Lean 骨架。
