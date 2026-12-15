@@ -12,6 +12,21 @@ status: current
 
 # 当前状态
 
+## ★ 2026-12-15 session：PES 隐环流桥
+
+- 新增 `ProjectionPhysics/Explorations/PESHiddenCycle.lean`：测试 focus graph 能否给出 HiddenNeutrino。
+- 定义 `FocusLoop` 与 `FocusLoopWithDefect`：焦点环路加非零 defect。
+- 证明：
+  \[
+  hiddenCycleOfFocusDefect(L)=constantCycle(L.defect)
+  \]
+  无散度；在 \([NeZero\,n]\) 与 \(defect\ne0\) 下环流非零。
+- 构造：
+  - `hiddenNeutrinoOfFocusLoop`
+  - `antiHiddenNeutrinoOfFocusLoop`
+- 判死：`FocusGraph` 单独不给 HiddenNeutrino；必须补实数幅值/非零 defect。
+- 编译成功，无 sorry/admit；新增 `theory-pes-hidden-cycle.md` 并补 index/log。
+
 ## ★ 2026-12-15 session：PES 半角桥
 
 - 新增 `ProjectionPhysics/Explorations/PESHalfAngleBridge.lean`：把局部 focus defect 接到半角费米相位。

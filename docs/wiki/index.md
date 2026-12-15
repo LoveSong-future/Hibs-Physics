@@ -63,6 +63,7 @@
 - [theory-pes-focus-graph.md](./theory-pes-focus-graph.md) — **PES 焦点图**：点种子扩张的可判焦点、焦点持续性、继承势回路相位为零、非零相位需要 defect
 - [theory-pes-death-rules.md](./theory-pes-death-rules.md) — **PES 判死表**：单值/全局/纯规范相位路线死亡；局部不可积 defect、半角焦点与 θ→μ 搜索仍存活
 - [theory-pes-half-angle-bridge.md](./theory-pes-half-angle-bridge.md) — **PES 半角桥**：focus defect 可作为半角相位偏移，保持 σ=-1；但 defect 本身不推出隐环流
+- [theory-pes-hidden-cycle.md](./theory-pes-hidden-cycle.md) — **PES 隐环流桥**：focus graph 单独不足；焦点环路 + 非零 defect 可生成 HiddenNeutrino 与反态
 - [theory-pps-formalization.md](./theory-pps-formalization.md) — **PPS 形式化骨架**：PPSCore/PPSFlowBridge/PPSNeutrinoFocus 三个模块，把相位共振、Q_A 同步、半角焦点做成可编译接口
 - [theory-pps-holonomy-cp.md](./theory-pps-holonomy-cp.md) — **PPS 继承相位与 CP 曲率**：继承相位 ⇔ plaquette 为零；CP 需要不可分解/不可积相位曲率
 - [theory-phase-to-mu-test.md](./theory-phase-to-mu-test.md) — **θ→μ 换能测试**：R_ci 与 μ 在 μ<1 下一一对应；纯相位平移必失败；驱动有效必须在 R_ci 上可见
